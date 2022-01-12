@@ -1,24 +1,30 @@
 // app.js
+const webreq = require('utils/webreq.js')
+
 App({
-  onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
-
-    // 登录
-    wx.login({
-      success: res => {
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-        wx.navigateTo({
-          url: '/pages/login/login',
+    onLaunch() {
+        wx.login({
+            success: res => {
+                // login to tutorcan
+                webreq.requestPublic({
+                    url: 'wechatapp/login',
+                    data: {code: res.code},
+                    method: 'put',
+                    header: {'Content-Type': 'application/json'},
+                    success: function (res) {
+                        if (res.sucesss) {
+                            // Save local token
+                            webreq.setToken(res.token)
+                            wx.switchTab({url: '/pages/dashboard/dashboard'})
+                        } else if (res.errorCode === 2301) { // Not binded
+                            wx.navigateTo({url: '/pages/login/login'})
+                        }
+                    }
+                })
+            }
         })
-      }
-    })
-
-    
-  },
-  globalData: {
-    userInfo: null
-  }
+    },
+    globalData: {
+        userInfo: null
+    }
 })

@@ -1,7 +1,6 @@
 {
     "pages": [
         "pages/index/index",
-        "pages/logs/logs",
         "pages/login/login",
         "pages/dashboard/dashboard",
         "pages/lesson/lesson"
@@ -13,5 +12,26 @@
         "navigationBarTextStyle": "black"
     },
     "style": "v2",
-    "sitemapLocation": "sitemap.json"
+    "sitemapLocation": "sitemap.json",
+    "useExtendedLib": {
+        "weui": true
+    },
+    "tabBar": {
+        "color": "#ff0000",
+        "selectedColor": "#ffff00",
+        "backgroundColor": "#1697eb",
+        "borderStyle": "black",
+        "list": [
+            {
+                "pagePath": "pages/dashboard/dashboard",
+                "text": "Dashboard"
+            },
+            {
+                "pagePath": "pages/lesson/lesson",
+                "text": "Lesson"
+            }
+        ],
+        "position": "bottom",
+        "custom": false
+    }
 }
