@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "TutorCan - Lessons",
-  "usingComponents": {}
+  "usingComponents": {},
+  "enablePullDownRefresh": true ,
+  "backgroundTextStyle": "dark"
 }

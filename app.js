@@ -12,6 +12,11 @@ App({
                     success:  res=> {
                         if (res.success) {
                             // Save local token
+                            webreq.setToken({
+                                "currentUser": res.userId, "username": res.username, 
+                                "displayName": res.displayName, "timezone": res.timeZone,
+                                "token": res.token
+                            })
                             wx.switchTab({url: '/pages/dashboard/dashboard'})
                         } else if (res.errorCode === 2301) { // Not binded
                             wx.navigateTo({url: '/pages/login/login'})

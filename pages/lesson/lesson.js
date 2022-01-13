@@ -1,6 +1,11 @@
 // pages/lesson/lesson.js
-Page({
 
+const webreq = require('../../utils/webreq.js')
+const DateUtil = require('../../utils/DateUtil.js')
+const FormatUtil = require('../../utils/FormatUtil.js')
+const i18n = require('../../utils/I18nUtil.js')
+
+Page({
     /**
      * Page initial data
      */
@@ -8,11 +13,46 @@ Page({
 
     },
 
+    convertData: lesson => {
+        if (lesson.calendar.repeat == true) {
+            lesson.time =
+                lesson.calendar.times.map(function (time) {
+                    var weekday = i18n.formatWeekday(time.dayOfWeek);
+                    var fromTime = i18n.formatTime(time.from);
+                    var toTime = i18n.formatTime(time.to);
+                    return FormatUtil.format("{0}, {1}-{2}", weekday, fromTime, toTime);
+                }).join(",")
+        } else {
+            lesson.time = FormatUtil.format('{0} {1}',
+                i18n.formatDate(lesson.calendar.oneoffDate),
+                i18n.formatTimeRange(lesson.calendar.fromTime, lesson.calendar.toTime))
+        }
+        return lesson
+    },
+
+    loadLessons: function () {
+        const self = this;
+        const daterange = DateUtil.weekrange()
+        webreq.request({
+            url: "lesson/searchLessons",
+            data: {
+                fromDate: daterange.fromDate,
+                toDate: daterange.toDate,
+                status: "VALID"
+            },
+            success: res => {
+                if (res.success) {
+                    self.setData({ "lessons": res.lessons.map(self.convertData) })
+                }
+                wx.stopPullDownRefresh()
+            }
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+        this.loadLessons()
     },
 
     /**
@@ -47,7 +87,7 @@ Page({
      * Page event handler function--Called when user drop down
      */
     onPullDownRefresh: function () {
-
+        this.loadLessons()
     },
 
     /**

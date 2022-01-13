@@ -21,8 +21,9 @@ Page({
     onLoad: function (options) {
         webreq.request({
             url: "user/getUser",
+            data: {},
             success: res => {
-                this.data = res.info
+                this.setData(res.info)
             }
         })
     },

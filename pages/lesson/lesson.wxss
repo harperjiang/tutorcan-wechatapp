@@ -1,5 +1,20 @@
 /* pages/lesson/lesson.wxss */
 
 .lesson-row {
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    background-color: rgba(160, 214, 245, 0.2);
+    margin:5px 5px;
+    padding: 10px 10px;
+}
 
+.lesson-title {
+    display: block;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.lesson-aux {
+    font-size:12px;
+    color:gray;
 }

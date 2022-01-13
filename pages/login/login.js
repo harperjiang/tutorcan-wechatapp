@@ -13,11 +13,11 @@ Page({
 
     },
 
-    updateUsername: function(e) {
+    updateUsername: function (e) {
         this.data.username = e.detail.value
     },
 
-    updatePassword: function(e) {
+    updatePassword: function (e) {
         this.data.password = e.detail.value
     },
 
@@ -57,7 +57,13 @@ Page({
                     },
                     success: res => {
                         if (res.success) {
-                            wx.switchTab({url:'/pages/dashboard/dashboard'})
+                            // Save user information locally
+                            webreq.setToken({
+                                "currentUser": res.userId, "username": res.username, 
+                                "displayName": res.displayName, "timezone": res.timeZone,
+                                "token": res.token
+                            })
+                            wx.switchTab({ url: '/pages/dashboard/dashboard' })
                         }
                     }
                 })

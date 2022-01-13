@@ -17,14 +17,7 @@ const requestPublic = req => {
     req.header['content-type'] = 'application/json'
     const oldsuccess = req.success
     req.success = res => {
-        const data = res.data
-        if (data.success) {
-            // Update token
-            var tobj = token()
-            tobj.token = data.token
-            setToken(tobj)
-        }
-        oldsuccess(data)
+        oldsuccess(res.data)
     }
     wx.request(req)
 }
@@ -36,9 +29,9 @@ const request = req => {
         req.header = {}
     }
     req.header['content-type'] = 'application/json'
-    const token = token()
-    req.data.currentUser = token.currentUser
-    req.data.token = token.token
+    const tobj = token()
+    req.data.currentUser = tobj.currentUser
+    req.data.token = tobj.token
     const oldsuccess = req.success
     req.success = res => {
         const data = res.data

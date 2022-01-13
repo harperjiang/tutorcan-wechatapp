@@ -1,11 +1,19 @@
 /* pages/profile/profile.wxss */
 
+.profile-field {
+    border-radius: 5px;
+    border: 2px solid #f4f4f4;
+    display: flex;
+    flex-direction: row;
+    margin-top: 5px;
+    margin-bottom:5px;
+    padding:10px;
+}
+
 .label {
-padding: 20px 5px;
-display:block;
+    flex: 1;
 }
 
 .content {
-padding: 20px 5px;
-display:block;
+    flex: 2;
 }

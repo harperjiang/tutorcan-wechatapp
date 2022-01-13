@@ -1,9 +1,20 @@
 <!--pages/lesson/lesson.wxml-->
 
-<block wx:for="{{lessons}}" wx:for-item="lesson">
-<view class="lesson-row">
-<text>{{lesson.title}}</text>
-<text>{{lesson.tutorName}}</text>
-<text>{{lesson.time}}</text>
-</view>
+<block wx:for="{{lessons}}" wx:key="id" wx:for-item="lesson">
+    <view class="lesson-row">
+        <text class="lesson-title">{{lesson.title}}</text>
+        <view class="flex-row">
+            <view class="flex-col-1">
+                <text class="lesson-aux">{{lesson.tutorName}}</text>
+            </view>
+            <view class="flex-col-1 text-right">
+                <text wx:if="{{lesson.status == 'VALID'}}" class="badge badge-primary">In Progress</text>
+                <text wx:if="{{lesson.status == 'DONE'}}" class="badge badge-success">Success</text>
+                <text wx:if="{{lesson.status == 'INVALID'}}" class="badge badge-secondary">Cancelled</text>
+            </view>
+        </view>
+        <view>
+            <text class="lesson-aux">{{lesson.time}}</text>
+        </view>
+    </view>
 </block>

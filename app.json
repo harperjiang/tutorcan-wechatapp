@@ -18,10 +18,10 @@
         "weui": true
     },
     "tabBar": {
-        "color": "#ff0000",
-        "selectedColor": "#ffff00",
-        "backgroundColor": "#1697eb",
-        "borderStyle": "black",
+        "color": "black",
+        "selectedColor": "#59ABE3",
+        "backgroundColor": "white",
+        "borderStyle": "white",
         "list": [
             {
                 "pagePath": "pages/dashboard/dashboard",
