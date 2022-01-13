@@ -45,14 +45,15 @@ Page({
     },
 
     login: function (e) {
+        const self = this;
         wx.login({
             success: res => {
                 webreq.requestPublic({
                     url: 'wechatappauth/login',
                     data: {
                         code: res.code,
-                        username: this.data.username,
-                        password: this.data.password
+                        username: self.data.username,
+                        password: self.data.password
                     },
                     success: res => {
                         if (res.success) {

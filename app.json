@@ -29,7 +29,11 @@
             },
             {
                 "pagePath": "pages/lesson/lesson",
-                "text": "Lesson"
+                "text": "Lessons"
+            },
+            {
+                "pagePath": "pages/profile/profile",
+                "text": "Profile"
             }
         ],
         "position": "bottom",

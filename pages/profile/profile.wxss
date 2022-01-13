@@ -1,1 +1,11 @@
 /* pages/profile/profile.wxss */
+
+.label {
+padding: 20px 5px;
+display:block;
+}
+
+.content {
+padding: 20px 5px;
+display:block;
+}

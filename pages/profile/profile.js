@@ -1,18 +1,30 @@
 // pages/profile/profile.js
+
+const webreq = require("../../utils/webreq.js")
+
 Page({
 
     /**
      * Page initial data
      */
     data: {
-
+        "pictureUrl": "",
+        "username": "",
+        "displayName":"",
+        "email": "",
+        "timezone": ""
     },
 
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+        webreq.request({
+            url: "user/getUser",
+            success: res => {
+                this.data = res.info
+            }
+        })
     },
 
     /**

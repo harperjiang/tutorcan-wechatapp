@@ -1,2 +1,9 @@
 <!--pages/lesson/lesson.wxml-->
-<text>pages/lesson/lesson.wxml</text>
+
+<block wx:for="{{lessons}}" wx:for-item="lesson">
+<view class="lesson-row">
+<text>{{lesson.title}}</text>
+<text>{{lesson.tutorName}}</text>
+<text>{{lesson.time}}</text>
+</view>
+</block>

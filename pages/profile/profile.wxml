@@ -1,2 +1,10 @@
 <!--pages/profile/profile.wxml-->
-<text>pages/profile/profile.wxml</text>
+
+<text class="label">登录名</text>
+<text class="content">{{username}}</text>
+<text class="label">姓名</text>
+<text class="content">{{displayName}}</text>
+<text class="label">Email</text>
+<text class="content">{{email}}</text>
+<text class="label">时区</text>
+<text class="content">{{timezone}}</text>

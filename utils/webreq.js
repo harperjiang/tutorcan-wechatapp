@@ -19,7 +19,10 @@ const requestPublic = req => {
     req.success = res => {
         const data = res.data
         if (data.success) {
-            setToken(data.token)
+            // Update token
+            var tobj = token()
+            tobj.token = data.token
+            setToken(tobj)
         }
         oldsuccess(data)
     }
@@ -40,7 +43,10 @@ const request = req => {
     req.success = res => {
         const data = res.data
         if (data.success) {
-            setToken(data.token)
+            // Update token
+            var tobj = token()
+            tobj.token = data.token
+            setToken(tobj)
         }
         oldsuccess(data)
     }
