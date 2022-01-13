@@ -11,19 +11,17 @@ const setToken = token => {
 const requestPublic = req => {
     req.url = endpoint + req.url
     req.method = 'post'
-    if(req.header === undefined) {
+    if (req.header === undefined) {
         req.header = {}
     }
     req.header['content-type'] = 'application/json'
     const oldsuccess = req.success
-    req.success = res=> {
-        if(res.success) {
-            setToken(res.token)
+    req.success = res => {
+        const data = res.data
+        if (data.success) {
+            setToken(data.token)
         }
-        oldsuccess(res)
-    }
-    req.fail = res => {
-        console.log(res)
+        oldsuccess(data)
     }
     wx.request(req)
 }
@@ -31,7 +29,7 @@ const requestPublic = req => {
 const request = req => {
     req.url = endpoint + req.url
     req.method = 'post'
-    if(req.header === undefined) {
+    if (req.header === undefined) {
         req.header = {}
     }
     req.header['content-type'] = 'application/json'
@@ -39,11 +37,12 @@ const request = req => {
     req.data.currentUser = token.currentUser
     req.data.token = token.token
     const oldsuccess = req.success
-    req.success = res=> {
-        if(res.success) {
-            setToken(res.token)
+    req.success = res => {
+        const data = res.data
+        if (data.success) {
+            setToken(data.token)
         }
-        oldsuccess(res)
+        oldsuccess(data)
     }
     wx.request(req)
 }
