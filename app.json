@@ -3,7 +3,8 @@
         "pages/index/index",
         "pages/login/login",
         "pages/dashboard/dashboard",
-        "pages/lesson/lesson"
+        "pages/lesson/lesson",
+        "pages/profile/profile"
     ],
     "window": {
         "backgroundTextStyle": "light",
