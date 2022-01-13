@@ -40,7 +40,7 @@ Page({
         wx.login({
             success: res => {
                 webreq.requestPublic({
-                    url: 'wechatapp/login',
+                    url: 'wechatappauth/login',
                     data: {
                         code: res.code,
                         username: this.data.username,
