@@ -10,11 +10,19 @@ const setToken = token => {
 
 const requestPublic = req => {
     req.url = endpoint + req.url
+    if(request.header === undefined) {
+        request.header = {}
+    }
+    req.header['content-type'] = 'application/json'
     wx.request(req)
 }
 
 const request = req => {
     req.url = endpoint + req.url
+    if(request.header === undefined) {
+        request.header = {}
+    }
+    req.header['content-type'] = 'application/json'
     const token = token()
     req.data.currentUser = token.currentUser
     req.data.token = token.token
