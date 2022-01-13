@@ -10,7 +10,7 @@ App({
                     url: 'wechatappauth/login',
                     data: {code: res.code},
                     success:  res=> {
-                        if (res.sucesss) {
+                        if (res.success) {
                             // Save local token
                             wx.switchTab({url: '/pages/dashboard/dashboard'})
                         } else if (res.errorCode === 2301) { // Not binded

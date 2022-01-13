@@ -13,20 +13,20 @@ Page({
 
     },
 
-    updateUsername: e => {
-        data.username = e.detail.value
+    updateUsername: function(e) {
+        this.data.username = e.detail.value
     },
 
-    updatePassword: e => {
-        data.password = e.detail.value
+    updatePassword: function(e) {
+        this.data.password = e.detail.value
     },
 
     inputFocus: function (e) {
-        if (e.target.id == 'userid') {
+        if (e.target.id == 'username') {
             this.setData({
                 'userid_focus': true
             });
-        } else if (e.target.id == 'passwd') {
+        } else if (e.target.id == 'password') {
             this.setData({
                 'passwd_focus': true
             });
@@ -56,8 +56,7 @@ Page({
                     },
                     success: res => {
                         if (res.success) {
-                            webreq.setToken(res.token)
-                            wx.switchTab('/pages/dashboard/dashboard')
+                            wx.switchTab({url:'/pages/dashboard/dashboard'})
                         }
                     }
                 })
