@@ -13,6 +13,14 @@ Page({
 
     },
 
+    updateUsername: e => {
+        data.username = e.detail.value
+    },
+
+    updatePassword: e => {
+        data.password = e.detail.value
+    },
+
     inputFocus: function (e) {
         if (e.target.id == 'userid') {
             this.setData({
