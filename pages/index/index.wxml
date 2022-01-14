@@ -1,27 +1,40 @@
-<!--index.wxml-->
-<view class="container">
-
-  <view class="userinfo">
-    <block wx:if="{{canIUseOpenData}}">
-      <view class="userinfo-avatar" bindtap="bindViewTap">
-        <open-data type="userAvatarUrl"></open-data>
-      </view>
-      <open-data type="userNickName"></open-data>
-    </block>
-    <block wx:elif="{{!hasUserInfo}}">
-      <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-      <button wx:elif="{{canIUse}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo"> 获取头像昵称 </button>
-      <view wx:else> 请使用1.4.4及以上版本基础库 </view>
-    </block>
-    <block wx:else>
-      <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-      <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-    </block>
-  </view>
-  <view class="title">
-    <text>BSAKoo</text>
-  </view>
-  <view class='subtitle'>
-    <text>TutorCan</text>
-  </view>
+<!--pages/index/index.wxml-->
+<view class="page-body">
+    <view class="page-section page-section-spacing swiper">
+        <swiper indicator-dots="true" autoplay="true" interval="2000" duration="500">
+            <block wx:for="{{banners}}" wx:key="src" wx:for-item="banner">
+                <swiper-item>
+                    <image class="swiper-item" src="{{banner.src}}"></image>
+                </swiper-item>
+            </block>
+        </swiper>
+    </view>
+    <view class="page-section">
+        <text class="section-title">课程产品</text>
+        <block wx:for="{{products}}" wx:key="id" wx:for-item="product">
+            <view class="flex-row my-1" bindtap="onSelectProduct" data-id="{{product.id}}">
+                <image class="avatar" src="{{product.pictureUrl}}"></image>
+                <view class="content flex-col-1 mx-1">
+                    <text class="list-title">{{product.title}}</text>
+                    <text class="list-aux">{{product.description}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="page-section">
+        <text class="section-title">教师资源</text>
+        <block wx:for="{{tutors}}" wx:key="tutorId" wx:for-item="tutor">
+            <view class="flex-row my-1" bindtap="onSelectTutor" data-id="{{tutor.tutorId}}">
+                <image class="avatar" src="{{tutor.userInfo.pictureUrl}}"></image>
+                <view class="content flex-col-1 mx-1">
+                    <text class="list-title">{{tutor.userInfo.displayName}}</text>
+                    <text class="list-aux">{{tutor.intro}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view style="height:60px"></view>
+    <view class="toolbar">
+        <text>At Bottom</text>
+    </view>
 </view>

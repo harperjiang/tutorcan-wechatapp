@@ -1,4 +1,5 @@
-const endpoint = "http://192.168.0.110:8080/api/v1/"
+const base = "http://192.168.0.110:8080/"
+const endpoint = base + "api/v1/"
 
 const token = () => {
     return JSON.parse(wx.getStorageSync('token'))
@@ -47,6 +48,7 @@ const request = req => {
 }
 
 module.exports = {
+    base,
     token,
     setToken,
     requestPublic,

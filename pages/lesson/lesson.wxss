@@ -8,13 +8,3 @@
     padding: 10px 10px;
 }
 
-.lesson-title {
-    display: block;
-    font-weight:bold;
-    font-size:14px;
-}
-
-.lesson-aux {
-    font-size:12px;
-    color:gray;
-}

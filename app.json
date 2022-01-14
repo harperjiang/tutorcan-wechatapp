@@ -4,7 +4,9 @@
         "pages/login/login",
         "pages/dashboard/dashboard",
         "pages/lesson/lesson",
-        "pages/profile/profile"
+        "pages/profile/profile",
+        "pages/product/product",
+        "pages/tutor/tutor"
     ],
     "window": {
         "backgroundTextStyle": "light",

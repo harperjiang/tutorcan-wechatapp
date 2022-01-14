@@ -1,5 +1,9 @@
 <!--pages/profile/profile.wxml-->
 
+<view class="text-center">
+    <image class="profile-image" src="{{pictureUrl}}"></image>
+</view>
+
 <view class="profile-field">
     <text class="label">登录名</text>
     <text class="content">{{username}}</text>

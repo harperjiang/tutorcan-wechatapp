@@ -1,0 +1,2 @@
+<!--pages/tutor/tutor.wxml-->
+<text>pages/tutor/tutor.wxml: {{id}}</text>
