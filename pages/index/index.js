@@ -26,7 +26,7 @@ Page({
                 "validOnly": true,
                 "paging": {
                     "currentPage": 0,
-                    "pageSize": 10
+                    "pageSize": 5
                 }
             },
             success: res => {
@@ -44,7 +44,7 @@ Page({
             data: {
                 "includeInactive": false,
                 "paging": {
-                    "pageSize": 10,
+                    "pageSize": 5,
                     "currentPage": 0
                 }
             },
@@ -72,14 +72,48 @@ Page({
     },
 
     onSelectProduct: function (e) {
+        const index = e.currentTarget.dataset.index
+        const product = this.data.products[index]
+        const content = encodeURIComponent(JSON.stringify(product))
         wx.navigateTo({
-            url: '/pages/product/product?id=' + e.currentTarget.dataset.id
+            url: '/pages/product/product?content=' + content
         })
     },
 
     onSelectTutor: function (e) {
+        const index = e.currentTarget.dataset.index
+        const tutor = this.data.tutors[index]
+        const content = encodeURIComponent(JSON.stringify(tutor))
         wx.navigateTo({
-          url: '/pages/tutor/tutor?id='+e.currentTarget.dataset.id
+            url: '/pages/tutor/tutor?content=' + content
+        })
+    },
+
+    onLogin: function (e) {
+        wx.showLoading({
+          title: 'Loading',
+        })
+        wx.login({
+            success: res => {
+                // login to tutorcan
+                webreq.requestPublic({
+                    url: 'wechatappauth/login',
+                    data: { code: res.code },
+                    success: res => {
+                        if (res.success) {
+                            // Save local token
+                            webreq.setToken({
+                                "currentUser": res.userId, "username": res.username,
+                                "displayName": res.displayName, "timezone": res.timeZone,
+                                "token": res.token
+                            })
+                            wx.switchTab({ url: '/pages/dashboard/dashboard' })
+                        } else if (res.errorCode === 2301) { // Not binded
+                            wx.navigateTo({ url: '/pages/login/login' })
+                        }
+                    }
+                })
+            }
         })
     },
     /**

@@ -27,15 +27,21 @@
         "list": [
             {
                 "pagePath": "pages/dashboard/dashboard",
-                "text": "Dashboard"
+                "text": "Dashboard",
+                "iconPath": "resources/icons/dashboard_64.png",
+                "selectedIconPath": "resources/icons/dashboard_64_h.png"
             },
             {
                 "pagePath": "pages/lesson/lesson",
-                "text": "Lessons"
+                "text": "Lessons",
+                "iconPath": "resources/icons/lesson_64.png",
+                "selectedIconPath": "resources/icons/lesson_64_h.png"
             },
             {
                 "pagePath": "pages/profile/profile",
-                "text": "Profile"
+                "text": "Profile",
+                "iconPath": "resources/icons/profile_64.png",
+                "selectedIconPath": "resources/icons/profile_64_h.png"
             }
         ],
         "position": "bottom",

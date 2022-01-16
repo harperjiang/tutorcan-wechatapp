@@ -21,3 +21,6 @@
     <text class="label">时区</text>
     <text class="content">{{timezone}}</text>
 </view>
+<view>
+<button type="warn" class="w-100" bindtap="onSignout">Sign Out</button>
+</view>

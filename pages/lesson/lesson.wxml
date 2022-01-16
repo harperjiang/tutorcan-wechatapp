@@ -1,5 +1,5 @@
 <!--pages/lesson/lesson.wxml-->
-
+<text class='d-block color-label m-1'>Enrolled Lessons</text>
 <block wx:for="{{lessons}}" wx:key="id" wx:for-item="lesson">
     <view class="lesson-row">
         <text class="list-title">{{lesson.title}}</text>
@@ -14,7 +14,7 @@
             </view>
         </view>
         <view>
-            <text class="lesson-aux">{{lesson.time}}</text>
+            <text class="list-aux">{{lesson.time}}</text>
         </view>
     </view>
 </block>

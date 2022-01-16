@@ -1,4 +1,7 @@
 // pages/dashboard/dashboard.js
+
+const webreq = require('../../utils/webreq.js')
+const i18nutil = require('../../utils/I18nUtil.js')
 Page({
 
     /**
@@ -8,11 +11,48 @@ Page({
 
     },
 
+    groupList: (datalist) => {
+        var grouped = {}
+        for (var data of datalist) {
+            const key = data.date
+            if (!(key in grouped)) {
+                grouped[key] = []
+            }
+            grouped[key].push(data)
+        }
+        return Object.keys(grouped).map(key => {
+            return {
+                "key": i18nutil.formatDate(new Date(parseInt(key))),
+                "value": grouped[key].map(function (event) {
+                    event.fromTime = i18nutil.formatTime(event.fromTime)
+                    return event
+                })
+            }
+        })
+    },
+
+    convertData: function(data) {
+        data.groupEvents = this.groupList(data.lessonEvents)
+        data.recaps = data.recaps.map(function (r) {
+            r.date = i18nutil.formatDatetime(new Date(parseInt(r.date)))
+        })
+
+        return data;
+    },
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+        const self = this;
+        webreq.request({
+            url: 'summary/getStudentSummary',
+            data: {},
+            success: res => {
+                if (res.success) {
+                    self.setData(self.convertData(res));
+                }
+            }
+        })
     },
 
     /**

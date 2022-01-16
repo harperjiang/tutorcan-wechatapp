@@ -1,2 +1,32 @@
 <!--pages/dashboard/dashboard.wxml-->
-<text>pages/dashboard/dashboard.wxml</text>
+<view class="flex-column">
+    <text class="section-title">Summary</text>
+    <text>Weekly Lesson Progress: {{classWeekDone}}/{{classWeekTotal}}</text>
+    <text>Account Balance: {{accountBalance}}</text>
+
+    <view class="mt-1">
+        <text class="section-title">Upcoming Lessons</text>
+    </view>
+    <text wx:if="{{groupEvents.length == 0}}">No Upcoming Lessons</text>
+
+    <block wx:for="{{groupEvents}}" wx:key="key" wx:for-item="group">
+        <text class="color-orange">{{group.key}}</text>
+        <block wx:for="{{group.value}}" wx:key="id" wx:for-item="event">
+            <view class="flex-column border-lightgray p-1">
+                <text class="list-title">{{event.title}}</text>
+                <text class="list-aux">{{event.tutorName}}, {{event.fromTime}}</text>
+            </view>
+        </block>
+    </block>
+
+    <text class="section-title">Class Recap</text>
+    <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
+        <view class="flex-column border-lightgray p-1">
+            <text class="list-title">{{recap.title}}</text>
+            <text class="list-aux">{{recap.tutorName}}, {{recap.date}}</text>
+            <text>{{recap.recap}}</text>
+            <text>{{recap.feedback}}</text>
+        </view>
+    </block>
+    <text wx:if="{{recaps.length == 0}}">No Recent Class Recaps</text>
+</view>

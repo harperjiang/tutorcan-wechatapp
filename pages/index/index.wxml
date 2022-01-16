@@ -10,9 +10,9 @@
         </swiper>
     </view>
     <view class="page-section">
-        <text class="section-title">课程产品</text>
+        <text class="section-title">Courses</text>
         <block wx:for="{{products}}" wx:key="id" wx:for-item="product">
-            <view class="flex-row my-1" bindtap="onSelectProduct" data-id="{{product.id}}">
+            <view class="flex-row my-1" bindtap="onSelectProduct" data-index="{{index}}">
                 <image class="avatar" src="{{product.pictureUrl}}"></image>
                 <view class="content flex-col-1 mx-1">
                     <text class="list-title">{{product.title}}</text>
@@ -22,9 +22,9 @@
         </block>
     </view>
     <view class="page-section">
-        <text class="section-title">教师资源</text>
+        <text class="section-title">Tutors</text>
         <block wx:for="{{tutors}}" wx:key="tutorId" wx:for-item="tutor">
-            <view class="flex-row my-1" bindtap="onSelectTutor" data-id="{{tutor.tutorId}}">
+            <view class="flex-row my-1" bindtap="onSelectTutor" data-index="{{index}}">
                 <image class="avatar" src="{{tutor.userInfo.pictureUrl}}"></image>
                 <view class="content flex-col-1 mx-1">
                     <text class="list-title">{{tutor.userInfo.displayName}}</text>
@@ -34,7 +34,7 @@
         </block>
     </view>
     <view style="height:60px"></view>
-    <view class="toolbar">
-        <text>At Bottom</text>
+    <view class="toolbar text-right">
+        <button bindtap="onLogin">Login</button>
     </view>
 </view>

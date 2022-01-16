@@ -1,2 +1,13 @@
 <!--pages/product/product.wxml-->
-<text>pages/product/product.wxml: {{id}}</text>
+<!-- <text>pages/product/product.wxml: {{id}}</text> -->
+<view class="page-section flex-column">
+    <view class="text-center">
+        <image class="head" src="{{pictureUrl}}"></image>
+    </view>
+
+    <text class="title">{{title}}</text>
+    <text class="desc">{{description}}</text>
+    <view class="my-2">
+        <rich-text nodes="{{detail}}"></rich-text>
+    </view>
+</view>

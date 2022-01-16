@@ -1,0 +1,11 @@
+.color-main {
+    color: #59ABE3;
+}
+
+.color-orange {
+    color: #fba026;
+}
+
+.color-label {
+    color: #446cb3;
+}

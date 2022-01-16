@@ -1,1 +1,21 @@
 /* pages/product/product.wxss */
+
+image.head {
+    border-radius: 50%;
+    width:120px;
+    height:120px;
+}
+
+.title {
+    font-weight:bold;
+    font-size:110%;
+    margin-top:5px;
+    margin-bottom:5px;
+}
+
+.desc {
+    font-size:90%;
+    color:gray;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}

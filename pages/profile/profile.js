@@ -10,7 +10,7 @@ Page({
     data: {
         "pictureUrl": "",
         "username": "",
-        "displayName":"",
+        "displayName": "",
         "email": "",
         "timezone": ""
     },
@@ -23,7 +23,23 @@ Page({
             url: "user/getUser",
             data: {},
             success: res => {
-                this.setData(res.info)
+                if (res.success) {
+                    this.setData(res.info)
+                }
+            }
+        })
+    },
+
+    onSignout: function (e) {
+        webreq.request({
+            url: 'wechatappauth/logout',
+            data: {},
+            success: res => {
+                if (res.success) {
+                    wx.navigateTo({
+                      url: '/pages/index/index'
+                    })
+                }
             }
         })
     },

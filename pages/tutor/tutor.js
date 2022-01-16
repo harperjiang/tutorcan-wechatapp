@@ -12,7 +12,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        this.setData({ id: options.id })
+        this.setData(JSON.parse(decodeURIComponent(options.content)))
     },
 
     /**

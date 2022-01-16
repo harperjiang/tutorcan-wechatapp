@@ -1,4 +1,4 @@
-const base = "http://192.168.0.110:8080/"
+const base = "https://tschool.bsakoo.com/"
 const endpoint = base + "api/v1/"
 
 const token = () => {
