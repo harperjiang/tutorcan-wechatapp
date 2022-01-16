@@ -7,9 +7,7 @@ Page({
     /**
      * Page initial data
      */
-    data: {
-
-    },
+    data: {},
 
     groupList: (datalist) => {
         var grouped = {}
@@ -31,7 +29,7 @@ Page({
         })
     },
 
-    convertData: function(data) {
+    convertData: function (data) {
         data.groupEvents = this.groupList(data.lessonEvents)
         data.recaps = data.recaps.map(function (r) {
             r.date = i18nutil.formatDatetime(new Date(parseInt(r.date)))
@@ -39,10 +37,8 @@ Page({
 
         return data;
     },
-    /**
-     * Lifecycle function--Called when page load
-     */
-    onLoad: function (options) {
+
+    loadData: function () {
         const self = this;
         webreq.request({
             url: 'summary/getStudentSummary',
@@ -50,9 +46,16 @@ Page({
             success: res => {
                 if (res.success) {
                     self.setData(self.convertData(res));
+                    self.getApp().globalData.loaded['dashboard'] = true
                 }
             }
         })
+    },
+    /**
+     * Lifecycle function--Called when page load
+     */
+    onLoad: function (options) {
+
     },
 
     /**
@@ -66,7 +69,9 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-
+        if (this.getApp().globalData.loaded['dashboard'] != true) {
+            this.loadData();
+        }
     },
 
     /**
