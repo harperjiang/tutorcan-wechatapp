@@ -29,7 +29,8 @@ Page({
     },
 
     loadData: function () {
-        const self = this;
+        const self = this
+        const app = getApp()
         const daterange = DateUtil.weekrange()
         webreq.request({
             url: "lesson/searchLessons",
@@ -41,7 +42,7 @@ Page({
             success: res => {
                 if (res.success) {
                     self.setData({"lessons": res.lessons.map(self.convertData)})
-                    self.getApp().globalData.loaded['lesson'] = true
+                    app.globalData.loaded['lesson'] = true
                 }
                 wx.stopPullDownRefresh()
             }
@@ -65,7 +66,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (this.getApp().globalData.loaded['lesson'] != true) {
+        if (getApp().globalData.loaded['lesson'] != true) {
             this.loadData()
         }
     },

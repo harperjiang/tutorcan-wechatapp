@@ -17,13 +17,14 @@ Page({
 
     loadData: function () {
         const self = this
+        const app = getApp()
         webreq.request({
             url: "user/getUser",
             data: {},
             success: res => {
                 if (res.success) {
                     self.setData(res.info)
-                    self.getApp().globalData.loaded['profile'] = true
+                    app.globalData.loaded['profile'] = true
                 }
             }
         })
@@ -37,12 +38,13 @@ Page({
 
     onSignout: function (e) {
         const self = this
+        const app = getApp()
         webreq.request({
             url: 'wechatappauth/logout',
             data: {},
             success: res => {
                 if (res.success) {
-                    self.getApp().globalData.loaded = {}
+                    app.globalData.loaded = {}
                     wx.navigateTo({
                         url: '/pages/index/index'
                     })
@@ -62,7 +64,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (this.getApp().globalData.loaded['profile'] != true) {
+        if (getApp().globalData.loaded['profile'] != true) {
             this.loadData();
         }
     },

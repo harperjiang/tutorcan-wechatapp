@@ -40,13 +40,14 @@ Page({
 
     loadData: function () {
         const self = this;
+        const app = getApp();
         webreq.request({
             url: 'summary/getStudentSummary',
             data: {},
             success: res => {
                 if (res.success) {
                     self.setData(self.convertData(res));
-                    self.getApp().globalData.loaded['dashboard'] = true
+                    app.globalData.loaded['dashboard'] = true
                 }
             }
         })
@@ -69,7 +70,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (this.getApp().globalData.loaded['dashboard'] != true) {
+        if (getApp().globalData.loaded['dashboard'] != true) {
             this.loadData();
         }
     },
