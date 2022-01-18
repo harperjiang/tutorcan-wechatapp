@@ -9,9 +9,7 @@ Page({
     /**
      * Page initial data
      */
-    data: {
-
-    },
+    data: {},
 
     convertData: lesson => {
         if (lesson.calendar.repeat == true) {
@@ -30,8 +28,9 @@ Page({
         return lesson
     },
 
-    loadLessons: function () {
-        const self = this;
+    loadData: function () {
+        const self = this
+        const app = getApp()
         const daterange = DateUtil.weekrange()
         webreq.request({
             url: "lesson/searchLessons",
@@ -42,7 +41,8 @@ Page({
             },
             success: res => {
                 if (res.success) {
-                    self.setData({ "lessons": res.lessons.map(self.convertData) })
+                    self.setData({"lessons": res.lessons.map(self.convertData)})
+                    app.globalData.loaded['lesson'] = true
                 }
                 wx.stopPullDownRefresh()
             }
@@ -52,7 +52,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        this.loadLessons()
+
     },
 
     /**
@@ -66,7 +66,9 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-
+        if (getApp().globalData.loaded['lesson'] != true) {
+            this.loadData()
+        }
     },
 
     /**
@@ -87,7 +89,7 @@ Page({
      * Page event handler function--Called when user drop down
      */
     onPullDownRefresh: function () {
-        this.loadLessons()
+        this.loadData()
     },
 
     /**

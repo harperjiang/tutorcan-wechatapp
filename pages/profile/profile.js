@@ -15,29 +15,38 @@ Page({
         "timezone": ""
     },
 
-    /**
-     * Lifecycle function--Called when page load
-     */
-    onLoad: function (options) {
+    loadData: function () {
+        const self = this
+        const app = getApp()
         webreq.request({
             url: "user/getUser",
             data: {},
             success: res => {
                 if (res.success) {
-                    this.setData(res.info)
+                    self.setData(res.info)
+                    app.globalData.loaded['profile'] = true
                 }
             }
         })
     },
+    /**
+     * Lifecycle function--Called when page load
+     */
+    onLoad: function (options) {
+
+    },
 
     onSignout: function (e) {
+        const self = this
+        const app = getApp()
         webreq.request({
             url: 'wechatappauth/logout',
             data: {},
             success: res => {
                 if (res.success) {
+                    app.globalData.loaded = {}
                     wx.navigateTo({
-                      url: '/pages/index/index'
+                        url: '/pages/index/index'
                     })
                 }
             }
@@ -55,7 +64,9 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-
+        if (getApp().globalData.loaded['profile'] != true) {
+            this.loadData();
+        }
     },
 
     /**
