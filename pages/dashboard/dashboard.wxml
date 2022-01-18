@@ -8,7 +8,7 @@
             <text class="font-weight-bold">Weekly Lesson Progress</text>
             <view class="flex-row mt-2">
                 <view class="progress-base flex-e-1 mt-2">
-                    <view class="progress-bar" style="width:30%"></view>
+                    <view class="progress-bar" style="width:{{progress}}"></view>
                 </view>
                 <text class="font-weight-bold color-secondary ml-2">{{classWeekDone}}/{{classWeekTotal}}</text>
             </view>

@@ -31,6 +31,7 @@ Page({
 
     convertData: function (data) {
         data.groupEvents = this.groupList(data.lessonEvents)
+        data.progress = data.classWeekDone/data.classWeekTotal
         data.recaps = data.recaps.map(function (r) {
             r.date = i18nutil.formatDatetime(new Date(parseInt(r.date)))
         })
