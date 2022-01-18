@@ -1,26 +1,27 @@
 <!--pages/profile/profile.wxml-->
 
-<view class="text-center">
-    <image class="profile-image" src="{{pictureUrl}}"></image>
-</view>
+<view class="page">
+    <view class="text-center">
+        <image class="profile-image" src="{{pictureUrl}}"></image>
+    </view>
 
-<view class="profile-field">
-    <text class="label">User Id</text>
-    <text class="content">{{username}}</text>
-</view>
-
-<view class="profile-field">
-    <text class="label">Name</text>
-    <text class="content">{{displayName}}</text>
-</view>
-<view class="profile-field">
-    <text class="label">Email</text>
-    <text class="content">{{email}}</text>
-</view>
-<view class="profile-field">
-    <text class="label">Time Zone</text>
-    <text class="content">{{timezone}}</text>
-</view>
-<view>
-<button type="warn" class="w-100" bindtap="onSignout">Sign Out</button>
+    <view class="profile-field">
+        <text class="label">User Id</text>
+        <text class="content">{{username}}</text>
+    </view>
+    <view class="profile-field">
+        <text class="label">Name</text>
+        <text class="content">{{displayName}}</text>
+    </view>
+    <view class="profile-field">
+        <text class="label">Email</text>
+        <text class="content">{{email}}</text>
+    </view>
+    <view class="profile-field">
+        <text class="label">Time Zone</text>
+        <text class="content">{{timezone}}</text>
+    </view>
+    <view class="mt-3">
+        <button type="warn" class="w-100" bindtap="onSignout">Sign Out</button>
+    </view>
 </view>

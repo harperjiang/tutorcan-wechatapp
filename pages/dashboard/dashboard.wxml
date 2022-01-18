@@ -1,34 +1,58 @@
 <!--pages/dashboard/dashboard.wxml-->
-<view class="flex-column">
+<view class="page flex-column">
     <text class="page-block-title">Summary</text>
-    <view class="page-block">
-        <text>Weekly Lesson Progress: {{classWeekDone}}/{{classWeekTotal}}</text>
-        <text>Account Balance: {{accountBalance}}</text>
+
+    <view class="page-block flex-row">
+        <text class="fa fa-thumbs-up icon icon-progress"></text>
+        <view class="flex-column flex-e-1">
+            <text class="font-weight-bold">Weekly Lesson Progress</text>
+            <view class="flex-row mt-2">
+                <view class="progress-base flex-e-1 mt-2">
+                    <view class="progress-bar" style="width:30%"></view>
+                </view>
+                <text class="font-weight-bold color-secondary ml-2">{{classWeekDone}}/{{classWeekTotal}}</text>
+            </view>
+        </view>
     </view>
 
-    <view class="mt-1">
-        <text class="section-title">Upcoming Lessons</text>
+    <view class="page-block flex-row mb-4">
+        <text class="fa fa-user icon icon-account"></text>
+        <text class="font-weight-bold pt-1" style="padding-top:10px;">Account Balance</text>
+        <text class="flex-e-1 text-right font-weight-bold" style="font-size:150%;padding-top:10px;">{{accountBalance}}</text>
     </view>
-    <text wx:if="{{groupEvents.length == 0}}">No Upcoming Lessons</text>
 
-    <block wx:for="{{groupEvents}}" wx:key="key" wx:for-item="group">
-        <text class="color-orange">{{group.key}}</text>
-        <block wx:for="{{group.value}}" wx:key="id" wx:for-item="event">
+    <text class="page-block-title">Upcoming Lessons</text>
+
+    <view class="page-block mb-4">
+        <text wx:if="{{groupEvents.length == 0}}">No Upcoming Lessons</text>
+
+        <block wx:for="{{groupEvents}}" wx:key="key" wx:for-item="group">
+            <text class="color-gray">{{group.key}}</text>
+            <block wx:for="{{group.value}}" wx:key="id" wx:for-item="event">
+                <view class="flex-row my-2">
+                <view class="icon2-holder">
+                    <text class="d-block icon2 fa fa-list-ul icon-lesson"></text>
+                </view>
+                    <view class="flex-column ml-3">
+                        <text class="list-title mb-1">{{event.title}}</text>
+                        <text class="list-aux">{{event.tutorName}}, {{event.fromTime}}</text>
+                    </view>
+                </view>
+            </block>
+        </block>
+
+    </view>
+
+    <text class="page-block-title">Class Recap</text>
+    <view class="page-block mb-4">
+        <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
             <view class="flex-column border-lightgray p-1">
-                <text class="list-title">{{event.title}}</text>
-                <text class="list-aux">{{event.tutorName}}, {{event.fromTime}}</text>
+                <text class="list-title">{{recap.title}}</text>
+                <text class="list-aux">{{recap.tutorName}}, {{recap.date}}</text>
+                <text>{{recap.recap}}</text>
+                <text>{{recap.feedback}}</text>
             </view>
         </block>
-    </block>
-
-    <text class="section-title">Class Recap</text>
-    <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
-        <view class="flex-column border-lightgray p-1">
-            <text class="list-title">{{recap.title}}</text>
-            <text class="list-aux">{{recap.tutorName}}, {{recap.date}}</text>
-            <text>{{recap.recap}}</text>
-            <text>{{recap.feedback}}</text>
-        </view>
-    </block>
-    <text wx:if="{{recaps.length == 0}}">No Recent Class Recaps</text>
+        <text wx:if="{{recaps.length == 0}}">No Recent Class Recaps</text>
+    </view>
 </view>

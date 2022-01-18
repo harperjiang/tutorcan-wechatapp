@@ -1,13 +1,21 @@
 <!--pages/tutor/tutor.wxml-->
-<view class="page-section flex-column">
-    <view class="text-center">
-        <image class="head" src="{{userInfo.pictureUrl}}"></image>
+<view class="page">
+    <view class="page-block flex-column">
+        <view class="text-center">
+            <image class="head" src="{{userInfo.pictureUrl}}"></image>
+        </view>
+        <view class="text-center">
+            <text class="name">{{userInfo.displayName}}</text>
+        </view>
+        <view class="text-center mt-1">
+            <text class="desc">{{intro}}</text>
+        </view>
+        <view class="text-center color-label mt-1">
+            <text class="fa fa-map-marker mr-1"></text>
+            <text class="secondary">{{userInfo.timezone}} (5:30PM)</text>
+        </view>
+        <view class="mt-3">
+        <rich-text nodes="{{statement}}"></rich-text>
     </view>
-    <text class="name">{{userInfo.displayName}}</text>
-    <text class="desc">{{intro}}</text>
-    <view>
-        <text class="color-orange fa fa-map-marked-alt mr-1"></text>
-        <text class="secondary">{{userInfo.timezone}} (5:30PM)</text>
     </view>
-    <rich-text class="my-1" nodes="{{statement}}"></rich-text>
 </view>

@@ -6,6 +6,10 @@
     color: #fba026;
 }
 
+.color-gray {
+    color:gray;
+}
+
 .color-label {
     color: #446cb3;
 }

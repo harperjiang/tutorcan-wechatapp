@@ -8,10 +8,15 @@ Page({
      * Page initial data
      */
     data: {
-        banners: [
-            { src: "" },
-            { src: "" },
-            { src: "" }
+        banners: [{
+                src: ""
+            },
+            {
+                src: ""
+            },
+            {
+                src: ""
+            }
         ]
     },
 
@@ -91,25 +96,41 @@ Page({
 
     onLogin: function (e) {
         wx.showLoading({
-          title: 'Loading',
+            title: 'Loading',
         })
         wx.login({
             success: res => {
                 // login to tutorcan
                 webreq.requestPublic({
                     url: 'wechatappauth/login',
-                    data: { code: res.code },
+                    data: {
+                        code: res.code
+                    },
                     success: res => {
                         if (res.success) {
-                            // Save local token
-                            webreq.setToken({
-                                "currentUser": res.userId, "username": res.username,
-                                "displayName": res.displayName, "timezone": res.timeZone,
-                                "token": res.token
+                            wx.hideLoading({
+                                success: (res) => {
+                                    // Save local token
+                                    webreq.setToken({
+                                        "currentUser": res.userId,
+                                        "username": res.username,
+                                        "displayName": res.displayName,
+                                        "timezone": res.timeZone,
+                                        "token": res.token
+                                    })
+                                    wx.switchTab({
+                                        url: '/pages/dashboard/dashboard'
+                                    })
+                                },
                             })
-                            wx.switchTab({ url: '/pages/dashboard/dashboard' })
                         } else if (res.errorCode === 2301) { // Not binded
-                            wx.navigateTo({ url: '/pages/login/login' })
+                            wx.hideLoading({
+                                success: (res) => {
+                                    wx.navigateTo({
+                                        url: '/pages/login/login'
+                                    })
+                                },
+                            })
                         }
                     }
                 })

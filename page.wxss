@@ -1,9 +1,28 @@
+page {
+    height:100%;
+}
+
+.page {
+    background-color: #f5f6fb;
+    padding-left:15px;
+    padding-right:15px;
+    padding-top:10px;
+    min-height :97%;
+}
+
 .page-block-title {
+    display:block;
     font-size: 150%;
+    font-weight:bold;
     color: #446cb3;
+    background-color:transparent;
 }
 
 .page-block {
     background-color: white;
-    border-radius: 5px;
+    border-radius: 10px;
+    margin-top:10px;
+    padding:15px;
+    border:1px solid lightgray;
+    box-shadow:0.1rem 0.25rem 0.25rem rgba(0,0,0,.175);
 }

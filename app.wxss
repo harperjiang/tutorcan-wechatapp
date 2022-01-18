@@ -2,7 +2,8 @@
 @import 'color.wxss';
 @import 'bootstrap.wxss';
 @import 'fontawesome.wxss';
-@import 'page.wxss'
+@import 'page.wxss';
+@import 'button.wxss';
 
 .container {
   height: 100%;
@@ -43,7 +44,7 @@
 }
 
 .list-title {
-  display: block;
+  display:block;
   font-weight:bold;
   font-size:14px;
 }

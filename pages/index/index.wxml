@@ -1,5 +1,5 @@
 <!--pages/index/index.wxml-->
-<view class="page-body">
+<view class="page">
     <view class="page-section page-section-spacing swiper">
         <swiper indicator-dots="true" autoplay="true" interval="2000" duration="500">
             <block wx:for="{{banners}}" wx:key="src" wx:for-item="banner">
