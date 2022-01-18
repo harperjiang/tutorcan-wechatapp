@@ -5,12 +5,12 @@
 </view>
 
 <view class="profile-field">
-    <text class="label">登录名</text>
+    <text class="label">User Id</text>
     <text class="content">{{username}}</text>
 </view>
 
 <view class="profile-field">
-    <text class="label">姓名</text>
+    <text class="label">Name</text>
     <text class="content">{{displayName}}</text>
 </view>
 <view class="profile-field">
@@ -18,7 +18,7 @@
     <text class="content">{{email}}</text>
 </view>
 <view class="profile-field">
-    <text class="label">时区</text>
+    <text class="label">Time Zone</text>
     <text class="content">{{timezone}}</text>
 </view>
 <view>
