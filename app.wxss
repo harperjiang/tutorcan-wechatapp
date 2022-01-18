@@ -2,6 +2,7 @@
 @import 'color.wxss';
 @import 'bootstrap.wxss';
 @import 'fontawesome.wxss';
+@import 'page.wxss'
 
 .container {
   height: 100%;

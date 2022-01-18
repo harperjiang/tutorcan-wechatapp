@@ -1,0 +1,9 @@
+.page-block-title {
+    font-size: 150%;
+    color: #446cb3;
+}
+
+.page-block {
+    background-color: white;
+    border-radius: 5px;
+}

@@ -1,8 +1,10 @@
 <!--pages/dashboard/dashboard.wxml-->
 <view class="flex-column">
-    <text class="section-title">Summary</text>
-    <text>Weekly Lesson Progress: {{classWeekDone}}/{{classWeekTotal}}</text>
-    <text>Account Balance: {{accountBalance}}</text>
+    <text class="page-block-title">Summary</text>
+    <view class="page-block">
+        <text>Weekly Lesson Progress: {{classWeekDone}}/{{classWeekTotal}}</text>
+        <text>Account Balance: {{accountBalance}}</text>
+    </view>
 
     <view class="mt-1">
         <text class="section-title">Upcoming Lessons</text>

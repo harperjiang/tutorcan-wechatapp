@@ -1,6 +1,5 @@
 <!--pages/login.wxml-->
 <view class="input-group {{userid_focus ? 'active' : ''}}">
-<<<<<<< HEAD
   <text class="input-label">User Name</text>
   <input type="text" cursor-spacing="30" id="username" maxlength="128" placeholder="Please input user name" bindinput="updateUsername" bindfocus="inputFocus" bindblur="inputBlur" />
 </view>
@@ -10,17 +9,4 @@
 </view>
 <view>
   <button type="primary" bindtap="login">Login</button>
-=======
-    <text class="input-label">帐号</text>
-    <input type="text" cursor-spacing="30" id="username" maxlength="128" placeholder="请输入用户名" bindinput="updateUsername"
-           bindfocus="inputFocus" bindblur="inputBlur"/>
-</view>
-<view class="input-group {{passwd_focus ? 'active' : ''}}">
-    <text class="input-label">密码</text>
-    <input password="true" cursor-spacing="30" id="password" placeholder="请输入密码" bindinput="updatePassword"
-           bindfocus="inputFocus" bindblur="inputBlur"/>
-</view>
-<view>
-    <button type="primary" bindtap="login">登录</button>
->>>>>>> 0b1334f4014c75591eaf95a5ea0a5228289e2bb7
 </view>
