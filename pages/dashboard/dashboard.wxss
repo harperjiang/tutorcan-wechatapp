@@ -19,6 +19,7 @@
   height:40px;
   border-radius: 50%;
   font-size:23px;
+  line-height:170%;
   text-align:center;
 }
 
