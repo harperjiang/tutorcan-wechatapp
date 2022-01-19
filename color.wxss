@@ -13,3 +13,7 @@
 .color-label {
     color: #446cb3;
 }
+
+.bg-white {
+    background-color: white!important;
+}

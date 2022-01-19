@@ -9,13 +9,13 @@ Page({
      */
     data: {
         banners: [{
-                src: ""
+                src: "/resources/ad1.jpg"
             },
             {
-                src: ""
+                src: "/resources/ad2.jpg"
             },
             {
-                src: ""
+                src: "/resources/ad3.jpg"
             }
         ]
     },
@@ -23,7 +23,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function (_options) {
         var self = this;
         webreq.requestPublic({
             url: "product/searchProducts",
@@ -94,7 +94,7 @@ Page({
         })
     },
 
-    onLogin: function (e) {
+    onLogin: function (_e) {
         wx.showLoading({
             title: 'Loading',
         })
@@ -109,7 +109,7 @@ Page({
                     success: res => {
                         if (res.success) {
                             wx.hideLoading({
-                                success: (res) => {
+                                success: (_nth) => {
                                     // Save local token
                                     webreq.setToken({
                                         "currentUser": res.userId,
@@ -125,7 +125,7 @@ Page({
                             })
                         } else if (res.errorCode === 2301) { // Not binded
                             wx.hideLoading({
-                                success: (res) => {
+                                success: (_nth) => {
                                     wx.navigateTo({
                                         url: '/pages/login/login'
                                     })

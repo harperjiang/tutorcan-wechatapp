@@ -28,20 +28,20 @@
             {
                 "pagePath": "pages/dashboard/dashboard",
                 "text": "Dashboard",
-                "iconPath": "resources/icons/dashboard_64.png",
-                "selectedIconPath": "resources/icons/dashboard_64_h.png"
+                "iconPath": "resources/icons/dashboard.jpg",
+                "selectedIconPath": "resources/icons/dashboard_hl.jpg"
             },
             {
                 "pagePath": "pages/lesson/lesson",
                 "text": "Lessons",
-                "iconPath": "resources/icons/lesson_64.png",
-                "selectedIconPath": "resources/icons/lesson_64_h.png"
+                "iconPath": "resources/icons/lessons.jpg",
+                "selectedIconPath": "resources/icons/lessons_hl.jpg"
             },
             {
                 "pagePath": "pages/profile/profile",
                 "text": "Profile",
-                "iconPath": "resources/icons/profile_64.png",
-                "selectedIconPath": "resources/icons/profile_64_h.png"
+                "iconPath": "resources/icons/profile.jpg",
+                "selectedIconPath": "resources/icons/profile_hl.jpg"
             }
         ],
         "position": "bottom",

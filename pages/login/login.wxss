@@ -1,4 +1,10 @@
 /* pages/login.wxss */
+
+.logo {
+  width:80%;
+  object-fit: contain;
+}
+
 .login-form {
   flex: 1;
   display: flex;
