@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="22px" height="23px" viewBox="0 0 22 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>ic_profile</title>
     <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="Group" transform="translate(-318.000000, -11.000000)" fill="#59ABE3" fill-rule="nonzero">
+        <g id="Group" transform="translate(-313.000000, -6.000000)" fill="#59ABE3" fill-rule="nonzero">
             <path d="M329.000471,11 C325.686471,11 323.000471,13.686 323.000471,17 L323.000471,18 C323.000471,21.314 325.686471,24 329.000471,24 C332.314471,24 335.000471,21.314 335.000471,18 L335.000471,17 C335.000471,13.686 332.314471,11 329.000471,11 Z M328.998518,27 C324.992518,27 319.852518,29.166844 318.373518,31.089844 C317.459518,32.278844 318.329596,34 319.828596,34 L338.170393,34 C339.669393,34 340.539471,32.278844 339.625471,31.089844 C338.146471,29.167844 333.004518,27 328.998518,27 Z" id="ic_profile"></path>
         </g>
     </g>
