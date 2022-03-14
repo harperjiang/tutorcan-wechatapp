@@ -1,7 +1,7 @@
 // pages/index/index.js
 
 const webreq = require('../../utils/webreq.js')
-
+const config = require('../../utils/config.js')
 Page({
 
     /**
@@ -57,7 +57,7 @@ Page({
                 if (res.success) {
                     self.data.tutors = res.tutors.map(t => {
                         if (t.userInfo.pictureUrl == undefined) {
-                            t.userInfo.pictureUrl = webreq.base + 'resource/default_profile.jpg'
+                            t.userInfo.pictureUrl =  config.webserver + 'resource/default_profile.jpg'
                         } else {
                             t.userInfo.pictureUrl = self.convertUrl(t.userInfo.pictureUrl)
                         }
@@ -73,7 +73,7 @@ Page({
         if (url.startsWith('http')) {
             return url;
         }
-        return webreq.base + url;
+        return config.webserver + url;
     },
 
     onSelectProduct: function (e) {
@@ -102,7 +102,7 @@ Page({
             success: res => {
                 // login to tutorcan
                 webreq.requestPublic({
-                    url: 'wechatappauth/login',
+                    url: 'wechatminipauth/login',
                     data: {
                         code: res.code
                     },
@@ -130,6 +130,16 @@ Page({
                                         url: '/pages/login/login'
                                     })
                                 },
+                            })
+                        } else {
+                            wx.hideLoading({
+                                success:(_nth) => {
+                                    wx.showToast({
+                                        title: 'Login Failed',
+                                        icon: 'error',
+                                        duration: 2000
+                                      })
+                                }
                             })
                         }
                     }

@@ -1,4 +1,4 @@
-const base = "https://tschool.bsakoo.com/"
+const base = "https://api.kooreader.net/"
 const endpoint = base + "api/v1/"
 
 const token = () => {
