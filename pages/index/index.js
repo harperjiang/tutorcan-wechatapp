@@ -28,7 +28,7 @@ Page({
         webreq.requestPublic({
             url: "product/searchProducts",
             data: {
-                "validOnly": true,
+                "validonly": true,
                 "paging": {
                     "currentPage": 0,
                     "pageSize": 5
