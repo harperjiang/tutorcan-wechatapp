@@ -30,6 +30,7 @@ Page({
     },
 
     convertData: function (data) {
+        data.balance = 0
         data.groupEvents = this.groupList(data.lessonEvents)
         data.progress = (data.classWeekDone / data.classWeekTotal * 100) + '%'
         data.recaps = data.recaps.map(function (r) {
@@ -49,6 +50,11 @@ Page({
                 if (res.success) {
                     self.setData(self.convertData(res));
                     app.globalData.loaded['dashboard'] = true
+                } else {
+                    wx.showToast({
+                      title: 'Error',
+                      icon:'error'
+                    })
                 }
             }
         })

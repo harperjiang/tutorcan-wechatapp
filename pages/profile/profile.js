@@ -39,14 +39,30 @@ Page({
     onSignout: function (e) {
         const self = this
         const app = getApp()
+        wx.showLoading({
+          title: 'Signing out',
+        })
         webreq.request({
-            url: 'wechatappauth/logout',
+            url: 'wechatminipauth/logout',
             data: {},
             success: res => {
                 if (res.success) {
                     app.globalData.loaded = {}
-                    wx.navigateTo({
-                        url: '/pages/index/index'
+                    wx.hideLoading({
+                      success: (_nth) => {
+                          wx.navigateTo({
+                            url: '/pages/index/index'
+                        })
+                      },
+                    })
+                } else {
+                    wx.hideLoading({
+                      success: (_nth) => {
+                          wx.showToast({
+                            title: 'Failed!',
+                            icon:'error'
+                          })
+                      },
                     })
                 }
             }

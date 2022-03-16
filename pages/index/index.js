@@ -106,24 +106,24 @@ Page({
                     data: {
                         code: res.code
                     },
-                    success: res => {
-                        if (res.success) {
+                    success: res2 => {
+                        if (res2.success) {
                             wx.hideLoading({
                                 success: (_nth) => {
                                     // Save local token
                                     webreq.setToken({
-                                        "currentUser": res.userId,
-                                        "username": res.username,
-                                        "displayName": res.displayName,
-                                        "timezone": res.timeZone,
-                                        "token": res.token
+                                        "currentUser": res2.userId,
+                                        "username": res2.username,
+                                        "displayName": res2.displayName,
+                                        "timezone": res2.timeZone,
+                                        "token": res2.token
                                     })
                                     wx.switchTab({
                                         url: '/pages/dashboard/dashboard'
                                     })
                                 },
                             })
-                        } else if (res.errorCode === 2301) { // Not binded
+                        } else if (res2.errorCode === 2301) { // Not binded
                             wx.hideLoading({
                                 success: (_nth) => {
                                     wx.navigateTo({

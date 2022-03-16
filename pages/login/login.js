@@ -46,6 +46,9 @@ Page({
 
     login: function (e) {
         const self = this;
+        wx.showLoading({
+            title: 'Logging in',
+        })
         wx.login({
             success: res => {
                 webreq.requestPublic({
@@ -55,15 +58,29 @@ Page({
                         username: self.data.username,
                         password: self.data.password
                     },
-                    success: res => {
-                        if (res.success) {
+                    success: res2 => {
+                        if (res2.success) {
                             // Save user information locally
                             webreq.setToken({
-                                "currentUser": res.userId, "username": res.username, 
-                                "displayName": res.displayName, "timezone": res.timeZone,
-                                "token": res.token
+                                "currentUser": res2.userId, "username": res2.username, 
+                                "displayName": res2.displayName, "timezone": res2.timeZone,
+                                "token": res2.token
                             })
-                            wx.switchTab({ url: '/pages/dashboard/dashboard' })
+                            wx.hideLoading({
+                                success:(_nth) => {
+                                    wx.switchTab({ url: '/pages/dashboard/dashboard' })
+                                }
+                            })
+                        } else {
+                            wx.hideLoading({
+                                success:(_nth) => {
+                                    wx.showToast({
+                                        title: 'Login Failed',
+                                        icon: 'error',
+                                        duration: 2000
+                                      })
+                                }
+                            })
                         }
                     }
                 })
