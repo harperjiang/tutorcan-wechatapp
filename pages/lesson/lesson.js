@@ -15,15 +15,15 @@ Page({
         if (lesson.calendar.repeat == true) {
             lesson.time =
                 lesson.calendar.times.map(function (time) {
-                    var weekday = i18n.formatWeekday(time.dayOfWeek);
+                    var weekday = i18n.formatWeekday(time.day_of_week);
                     var fromTime = i18n.formatTime(time.from);
                     var toTime = i18n.formatTime(time.to);
                     return FormatUtil.format("{0}, {1}-{2}", weekday, fromTime, toTime);
                 }).join(",")
         } else {
             lesson.time = FormatUtil.format('{0} {1}',
-                i18n.formatDate(lesson.calendar.oneoffDate),
-                i18n.formatTimeRange(lesson.calendar.fromTime, lesson.calendar.toTime))
+                i18n.formatDate(lesson.calendar.oneoff_date),
+                i18n.formatTimeRange(lesson.calendar.from_time, lesson.calendar.to_time))
         }
         return lesson
     },
@@ -35,8 +35,6 @@ Page({
         webreq.request({
             url: "lesson/searchLessons",
             data: {
-                fromDate: daterange.fromDate,
-                toDate: daterange.toDate,
                 status: "VALID"
             },
             success: res => {

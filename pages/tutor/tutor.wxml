@@ -2,17 +2,17 @@
 <view class="page">
     <view class="page-block flex-column">
         <view class="text-center">
-            <image class="head" src="{{userInfo.pictureUrl}}"></image>
+            <image class="head" src="{{user_info.picture_url}}"></image>
         </view>
         <view class="text-center">
-            <text class="name">{{userInfo.displayName}}</text>
+            <text class="name">{{user_info.display_name}}</text>
         </view>
         <view class="text-center mt-1">
             <text class="desc">{{intro}}</text>
         </view>
         <view class="text-center color-label mt-1">
             <text class="fa fa-map-marker mr-1"></text>
-            <text class="secondary">{{userInfo.timezone}} (5:30PM)</text>
+            <text class="secondary">{{user_info.timezone}} (5:30PM)</text>
         </view>
         <view class="mt-3">
         <rich-text nodes="{{statement}}"></rich-text>

@@ -1,5 +1,6 @@
 // pages/login.js
 const webreq = require('../../utils/webreq.js')
+const config = require('../../utils/config.js')
 Page({
     /**
      * Page initial data
@@ -10,7 +11,10 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+        wx.setNavigationBarTitle({
+          title: config.name() + ' - Login to TutorCan',
+        });
+        this.setData({"logo":config.logo()})
     },
 
     updateUsername: function (e) {

@@ -10,7 +10,7 @@
                 <view class="progress-base flex-e-1 mt-2">
                     <view class="progress-bar" style="width:{{progress}}"></view>
                 </view>
-                <text class="font-weight-bold color-secondary ml-2">{{classWeekDone}}/{{classWeekTotal}}</text>
+                <text class="font-weight-bold color-secondary ml-2">{{class_week_done}}/{{class_week_total}}</text>
             </view>
         </view>
     </view>
@@ -24,9 +24,9 @@
     <text class="page-block-title">Upcoming Lessons</text>
 
     <view class="page-block mb-4">
-        <text wx:if="{{groupEvents.length == 0}}">No Upcoming Lessons</text>
+        <text wx:if="{{group_events.length == 0}}">No Upcoming Lessons</text>
 
-        <block wx:for="{{groupEvents}}" wx:key="key" wx:for-item="group">
+        <block wx:for="{{group_events}}" wx:key="key" wx:for-item="group">
             <text class="color-gray">{{group.key}}</text>
             <block wx:for="{{group.value}}" wx:key="id" wx:for-item="event">
                 <view class="flex-row my-2">
@@ -35,7 +35,7 @@
                 </view>
                     <view class="flex-column ml-3">
                         <text class="list-title mb-1">{{event.title}}</text>
-                        <text class="list-aux">{{event.tutorName}}, {{event.fromTime}}</text>
+                        <text class="list-aux">{{event.tutor_name}}, {{event.from_time}}</text>
                     </view>
                 </view>
             </block>
@@ -48,7 +48,7 @@
         <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
             <view class="flex-column border-lightgray p-1">
                 <text class="list-title">{{recap.title}}</text>
-                <text class="list-aux">{{recap.tutorName}}, {{recap.date}}</text>
+                <text class="list-aux">{{recap.tutor_name}}, {{recap.date}}</text>
                 <text>{{recap.recap}}</text>
                 <text>{{recap.feedback}}</text>
             </view>

@@ -3,7 +3,7 @@
 <view class="page">
     <view class="page-block flex-column">
         <view class="text-center">
-            <image class="head" src="{{pictureUrl}}"></image>
+            <image class="head" src="{{picture_url}}"></image>
         </view>
         <view class="mt-1 text-center">
             <text class="title">{{title}}</text>

@@ -11,7 +11,7 @@
         </view>
         <text class="list-title">{{lesson.title}}</text>
         <view>
-            <text class="list-aux">{{lesson.tutorName}}</text>
+            <text class="list-aux">{{lesson.tutor_name}}</text>
         </view>
         <view>
             <text class="list-aux">{{lesson.time}}</text>

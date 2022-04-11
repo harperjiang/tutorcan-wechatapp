@@ -1,7 +1,7 @@
 // pages/profile/profile.js
 
 const webreq = require("../../utils/webreq.js")
-
+const config = require("../../utils/config.js")
 Page({
 
     /**
@@ -40,31 +40,36 @@ Page({
         const self = this
         const app = getApp()
         wx.showLoading({
-          title: 'Signing out',
+            title: 'Signing out',
         })
-        webreq.request({
-            url: 'wechatminipauth/logout',
-            data: {},
+        wx.login({
             success: res => {
-                if (res.success) {
-                    app.globalData.loaded = {}
-                    wx.hideLoading({
-                      success: (_nth) => {
-                          wx.navigateTo({
-                            url: '/pages/index/index'
-                        })
-                      },
-                    })
-                } else {
-                    wx.hideLoading({
-                      success: (_nth) => {
-                          wx.showToast({
-                            title: 'Failed!',
-                            icon:'error'
-                          })
-                      },
-                    })
-                }
+                webreq.request({
+                    url: 'wechatminipauth/logout',
+                    data: { code: res.code },
+                    success: res2 => {
+                        if (res2.success) {
+                            app.globalData.loaded = {}
+                            wx.hideLoading({
+                                success: (_nth) => {
+                                    config.setSystem(undefined)
+                                    wx.navigateTo({
+                                        url: '/pages/index/index'
+                                    })
+                                },
+                            })
+                        } else {
+                            wx.hideLoading({
+                                success: (_nth) => {
+                                    wx.showToast({
+                                        title: 'Failed!',
+                                        icon: 'error'
+                                    })
+                                },
+                            })
+                        }
+                    }
+                })
             }
         })
     },

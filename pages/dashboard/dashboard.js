@@ -22,7 +22,7 @@ Page({
             return {
                 "key": i18nutil.formatDate(new Date(parseInt(key))),
                 "value": grouped[key].map(function (event) {
-                    event.fromTime = i18nutil.formatTime(event.fromTime)
+                    event.from_time = i18nutil.formatTime(event.from_time)
                     return event
                 })
             }
@@ -31,8 +31,8 @@ Page({
 
     convertData: function (data) {
         data.balance = 0
-        data.groupEvents = this.groupList(data.lessonEvents)
-        data.progress = (data.classWeekDone / data.classWeekTotal * 100) + '%'
+        data.group_events = this.groupList(data.lesson_events)
+        data.progress = (data.class_week_done / data.class_week_total * 100) + '%'
         data.recaps = data.recaps.map(function (r) {
             r.date = i18nutil.formatDatetime(new Date(parseInt(r.date)))
         })

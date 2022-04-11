@@ -1,5 +1,9 @@
-const base = "https://api.kooreader.net/"
-const endpoint = base + "api/v1/"
+const config = require('config.js');
+
+function endpoint() {
+    const base = config.webserver()
+    return base + "api/v1/";
+}
 
 const token = () => {
     return JSON.parse(wx.getStorageSync('token'))
@@ -10,7 +14,7 @@ const setToken = token => {
 }
 
 const requestPublic = req => {
-    req.url = endpoint + req.url
+    req.url = endpoint() + req.url
     req.method = 'post'
     if (req.header === undefined) {
         req.header = {}
@@ -24,14 +28,14 @@ const requestPublic = req => {
 }
 
 const request = req => {
-    req.url = endpoint + req.url
+    req.url = endpoint() + req.url
     req.method = 'post'
     if (req.header === undefined) {
         req.header = {}
     }
     req.header['content-type'] = 'application/json'
     const tobj = token()
-    req.data.currentUser = tobj.currentUser
+    req.data.current_user = tobj.current_user
     req.data.token = tobj.token
     const oldsuccess = req.success
     req.success = res => {
@@ -48,7 +52,6 @@ const request = req => {
 }
 
 module.exports = {
-    base,
     token,
     setToken,
     requestPublic,
