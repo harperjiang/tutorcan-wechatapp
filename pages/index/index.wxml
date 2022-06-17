@@ -1,6 +1,4 @@
 <!--pages/index/index.wxml-->
-<text>pages/index/index.wxml</text>
-<!--pages/index/index.wxml-->
 
 <view class="page">
     <view class="title mb-2">请选择要登陆的系统</view>

@@ -25,6 +25,13 @@ Page({
                 i18n.formatDate(lesson.calendar.oneoff_date),
                 i18n.formatTimeRange(lesson.calendar.from_time, lesson.calendar.to_time))
         }
+        var currentUser = webreq.token().current_user
+        for(var s of lesson.students) {
+           if(s.id == currentUser) {
+             lesson.remain = s.remain
+             lesson.rate = s.rate
+           }
+        }
         return lesson
     },
 
