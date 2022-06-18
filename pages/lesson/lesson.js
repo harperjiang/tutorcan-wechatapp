@@ -54,6 +54,13 @@ Page({
             }
         })
     },
+
+    onLessonClick: function(event) {
+        var lessonId = event.target.dataset.lessonid;
+        wx.navigateTo({
+            url: '/pages/lessondetail/lessondetail?lessonid=' + lessonId
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
