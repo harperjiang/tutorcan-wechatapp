@@ -17,8 +17,15 @@
 
     <view class="page-block flex-row mb-4">
         <text class="fa fa-user icon icon-account"></text>
-        <text class="font-weight-bold pt-1" style="padding-top:10px;">Account Balance</text>
-        <text class="flex-e-1 text-right font-weight-bold" style="font-size:150%;padding-top:10px;">{{accountBalance}}</text>
+        <text class="font-weight-bold pt-1" style="padding-top:10px; width:40%;">Balance:</text>
+        <view style="padding-top:10px;width:60%">
+          <block wx:for="{{balances}}" wx:for-item="balance">
+            <view class="d-flex">
+              <text class="flex-e-0" style="font-size:80%;margin-top:5px;margin-right:5px;">{{balance.currency}}</text>
+              <text class="flex-e-1 font-weight-bold" style="font-size:120%;">{{balance.amount}}</text>
+            </view>
+          </block>
+        </view>
     </view>
 
     <text class="page-block-title">Upcoming Lessons</text>

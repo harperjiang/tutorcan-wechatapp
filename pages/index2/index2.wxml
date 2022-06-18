@@ -1,42 +1,15 @@
 <!--pages/index/index.wxml-->
 
-<view class="swiper">
-    <swiper indicator-dots="true" autoplay="true" interval="2000" duration="500">
-        <block wx:for="{{banners}}" wx:key="src" wx:for-item="banner">
-            <swiper-item>
-                <image class="w-100 swiper-item" mode="widthFix" src="{{banner.src}}"></image>
-            </swiper-item>
-        </block>
-    </swiper>
-</view>
-<view class="page bg-white">
-    <text class="page-block-title">Courses</text>
-    <view class="mb-4">
-        <block wx:for="{{products}}" wx:key="id" wx:for-item="product">
-            <view class="flex-row my-3" bindtap="onSelectProduct" data-index="{{index}}">
-                <image class="avatar" src="{{product.picture_url}}"></image>
-                <view class="flex-col-1 mx-3 pb-2 border-bottom-lightgray">
-                    <text class="list-title">{{product.title}}</text>
-                    <text class="list-aux">{{product.description}}</text>
-                </view>
-            </view>
-        </block>
-    </view>
-    <text class="page-block-title">Tutors</text>
+<view class="page">
+    <view class="title mb-2">请选择要登陆的系统</view>
 
-    <view>
-        <block wx:for="{{tutors}}" wx:key="tutorId" wx:for-item="tutor">
-            <view class="flex-row my-3" bindtap="onSelectTutor" data-index="{{index}}">
-                <image class="avatar" src="{{tutor.user_info.picture_url}}"></image>
-                <view class="flex-col-1 mx-3 pb-2 border-bottom-lightgray">
-                    <text class="list-title">{{tutor.user_info.display_name}}</text>
-                    <text class="list-aux">{{tutor.intro}}</text>
-                </view>
-            </view>
-        </block>
+    <view class="logo-frame" data-system="aiminuo" bindtap="onLogin">
+        <image class="logo" mode="widthFix" src="../../resources/logo/aiminuo.png"></image>
     </view>
-    <view style="height:60px"></view>
-    <view class="toolbar text-right">
-        <button bindtap="onLogin">Login</button>
+    <view class="logo-frame" data-system="bsakoo" bindtap="onLogin">
+        <text>BSAKoo</text>
+    </view>
+    <view class="logo-frame" data-system="tutorcan" bindtap="onLogin">
+        <image class="logo" mode="widthFix" src="../../resources/logo/tutorcan.png"></image>
     </view>
 </view>

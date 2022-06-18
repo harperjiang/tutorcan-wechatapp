@@ -5,7 +5,7 @@ const weekday = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday
 const formatWeekday = function (idx) {
     switch (typeof idx) {
         case 'object':
-            return idx.toLocaleString('en-US', { "weekday": "long" });
+            return idx.toLocaleString('en-US', { "weekday": "long", "timeZone": "UTC" });
         case 'number':
             return weekday[idx];
     }
@@ -19,7 +19,8 @@ const formatDate = function (date) {
         "year": "numeric",
         "month": "short",
         "day": "numeric",
-        'weekday': 'long'
+        'weekday': 'long',
+        'timeZone':'UTC'
     });
 }
 
@@ -32,7 +33,8 @@ const formatDatetime = function (date) {
         "month": "short",
         "day": "numeric",
         'weekday': 'long',
-        "timestyle": "short"
+        "timestyle": "short",
+        "timeZone": "UTC"
     });
 }
 

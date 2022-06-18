@@ -28,6 +28,7 @@ Page({
         var currentUser = webreq.token().current_user
         for(var s of lesson.students) {
            if(s.id == currentUser) {
+             lesson.currency = s.currency
              lesson.remain = s.remain
              lesson.rate = s.rate
            }

@@ -170,6 +170,10 @@
   display: flex !important;
 }
 
+.d-inline {
+  display: inline!important;
+}
+
 .flex-row {
   display: flex;
   flex-direction: row;

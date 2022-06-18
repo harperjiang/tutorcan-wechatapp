@@ -17,7 +17,7 @@
             <text class="list-aux">{{lesson.time}}</text>
         </view>
         <view>
-            <text class="list-aux">Lesson: {{lesson.remain_count}}/{{lesson.item_count}}, Balance: {{lesson.remain}}/{{lesson.rate}} </text>
+            <text class="list-aux">Progress: {{lesson.item_count - lesson.remain_count}}/{{lesson.item_count}}, Balance: {{lesson.currency}} {{lesson.remain}}/{{lesson.rate}} </text>
         </view>
     </view>
 </block>
