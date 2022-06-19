@@ -1,0 +1,29 @@
+<view class="page">
+  <view class='page-block-title mb-4'>{{title}}</view>
+  <view class="my-2">{{description}}</view>
+  <view class="my-2">
+    <text class="font-weight-bold col-sm-3">Progress</text> {{item_count - remain_count}}/{{item_count}}</view>
+  <view class="my-2">
+    <text class="font-weight-bold col-sm-3">Balance</text> {{student.remain}}/{{student.rate}} {{student.currency}}</view>
+  <block wx:for="{{status_count}}" wx:key="status">
+    <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary mr-2" bindtap="onViewValid">In Progress</text>
+    <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success mr-2" bindtap="onViewSnapshot">Success</text>
+    <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary mr-2" bindtap="onViewCancel">Cancelled</text>
+    <text class="mr-2">{{item.count}}</text>
+  </block>
+  <block wx:for="{{view_items}}" wx:key="id">
+    <view class="page-block">
+      <view>
+        <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary">In Progress</text>
+        <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success">Success</text>
+        <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary">Cancelled</text>
+      </view>
+      <view class="list-aux">
+          {{item.tutor_name}}
+      </view>
+      <view class="list-aux">
+        {{item.time}}
+      </view>
+    </view>
+  </block>
+</view>

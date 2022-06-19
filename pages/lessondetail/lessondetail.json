@@ -1,5 +1,5 @@
 {
-    "navigationBarTitleText": "TutorCan - Lesson Items",
+    "navigationBarTitleText": "TutorCan - Lesson Detail",
     "usingComponents": {},
     "enablePullDownRefresh": true ,
     "backgroundTextStyle": "dark"

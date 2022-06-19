@@ -56,7 +56,7 @@ Page({
     },
 
     onLessonClick: function(event) {
-        var lessonId = event.target.dataset.lessonid;
+        var lessonId = event.currentTarget.dataset.lessonid;
         wx.navigateTo({
             url: '/pages/lessondetail/lessondetail?lessonid=' + lessonId
         })

@@ -12,16 +12,33 @@ Page({
     data: {},
 
     convertData: lesson => {
+        lesson.items = lesson.items.map(i=> {
+          i.time = i18n.formatDate(new Date(i.date)) + ", " + i18n.formatTime(i.from_time)
+          return i
+        })
+        let status_index = {"VALID":0,"SNAPSHOT":1,"CANCEL":2}
+        lesson.status_count = [
+          {"status":"VALID","count":0},
+          {"status":"SNAPSHOT","count":0},
+          {"status":"CANCEL","count":0}
+        ]
+        for(let item of lesson.items) {
+          const sindex = status_index[item.status]
+          lesson.status_count[sindex].count += 1
+        }
+        lesson.view_items = lesson.items.filter(i=>i.status=='VALID')
+        lesson.student = lesson.students.find(s=> s.id == webreq.token().current_user)
         return lesson
     },
 
     /**
      * Lifecycle function--Called when page load
      */
-    loadData: function (options) {
+    loadData: function (lessonid) {
+        const self = this;
         webreq.request({
             url: "lesson/getLesson",
-            data: {lessonId: options.lessonid},
+            data: {"lesson_id": lessonid},
             success: res=> {
                 if(res.success) {
                     self.setData(self.convertData(res.lesson));
@@ -35,6 +52,22 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
+      this.loadData(options.lessonid)
+    },
+
+    onViewValid: function(event) {
+      this.data.view_items = this.data.items.filter(i=>i.status=='VALID')
+      this.setData(this.data)
+    },
+
+    onViewSnapshot: function(event) {
+      this.data.view_items = this.data.items.filter(i=>i.status=='SNAPSHOT')
+      this.setData(this.data)
+    },
+
+    onViewCancel: function(event) {
+      this.data.view_items = this.data.items.filter(i=>i.status=='CANCEL')
+      this.setData(this.data)
     },
 
     /**
@@ -47,10 +80,8 @@ Page({
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
-        if (getApp().globalData.loaded['lesson'] != true) {
-            this.loadData()
-        }
+    onShow: function () {     
+
     },
 
     /**
