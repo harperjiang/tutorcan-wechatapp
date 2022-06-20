@@ -9,8 +9,8 @@ const serverDefault = {
 const serverConfig = {
     "aiminuo": {
         name: "Aiminuo",
-        webserver: "https://test.kooreader.net/",
-        webroot: "https://test.kooreader.net/",
+        webserver: "https://school.kooreader.net/",
+        webroot: "https://school.kooreader.net/",
         logo:"/resources/logo/aiminuo.png"
     },
     "bsakoo": {

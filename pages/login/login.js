@@ -66,8 +66,10 @@ Page({
                         if (res2.success) {
                             // Save user information locally
                             webreq.setToken({
-                                "currentUser": res2.userId, "username": res2.username, 
-                                "displayName": res2.displayName, "timezone": res2.timeZone,
+                                "current_user": res2.user_id, 
+                                "username": res2.username, 
+                                "display_name": res2.display_name, 
+                                "timezone": res2.time_zone,
                                 "token": res2.token
                             })
                             wx.hideLoading({

@@ -56,7 +56,7 @@ Page({
                     app.globalData.loaded['dashboard'] = true
                 } else {
                     wx.showToast({
-                      title: 'Error',
+                      title: 'Error:'+res.error_code,
                       icon:'error'
                     })
                 }
