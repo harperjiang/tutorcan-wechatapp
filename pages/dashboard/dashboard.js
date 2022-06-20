@@ -30,6 +30,7 @@ Page({
     },
 
     convertData: function (data) {
+        data.resbundle = i18nutil.getResBundle('dashboard')
         data.balance = 0
         data.group_events = this.groupList(data.lesson_events)
         data.progress = (data.class_week_done / data.class_week_total * 100) + '%'
@@ -41,8 +42,11 @@ Page({
     },
 
     loadData: function () {
-        const self = this;
-        const app = getApp();
+        const self = this
+        const app = getApp()
+        wx.setNavigationBarTitle({
+            title: "TutorCan - " + i18nutil.getResBundle("dashboard").title,
+        })
         webreq.request({
             url: 'summary/getStudentSummary',
             data: {},

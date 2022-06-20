@@ -29,19 +29,19 @@
         "list": [
             {
                 "pagePath": "pages/dashboard/dashboard",
-                "text": "Dashboard",
+                "text": "概览",
                 "iconPath": "resources/icons/dashboard.jpg",
                 "selectedIconPath": "resources/icons/dashboard_hl.jpg"
             },
             {
                 "pagePath": "pages/lesson/lesson",
-                "text": "Lessons",
+                "text": "课程信息",
                 "iconPath": "resources/icons/lessons.jpg",
                 "selectedIconPath": "resources/icons/lessons_hl.jpg"
             },
             {
                 "pagePath": "pages/profile/profile",
-                "text": "Profile",
+                "text": "用户信息",
                 "iconPath": "resources/icons/profile.jpg",
                 "selectedIconPath": "resources/icons/profile_hl.jpg"
             }

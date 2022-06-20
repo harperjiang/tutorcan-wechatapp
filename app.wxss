@@ -46,10 +46,10 @@
 .list-title {
   display:block;
   font-weight:bold;
-  font-size:14px;
+  font-size:95%;
 }
 
 .list-aux {
-  font-size:12px;
+  font-size:90%;
   color:gray;
 }

@@ -1,11 +1,11 @@
 <!--pages/dashboard/dashboard.wxml-->
 <view class="page flex-column">
-    <text class="page-block-title">Summary</text>
+    <text class="page-block-title">{{resbundle.summary}}</text>
 
     <view class="page-block flex-row">
         <text class="fa fa-thumbs-up icon icon-progress"></text>
         <view class="flex-column flex-e-1">
-            <text class="font-weight-bold">Weekly Lesson Progress</text>
+            <text class="font-weight-bold">{{resbundle.weekly_lesson_progress}}</text>
             <view class="flex-row mt-2">
                 <view class="progress-base flex-e-1 mt-2">
                     <view class="progress-bar" style="width:{{progress}}"></view>
@@ -17,7 +17,7 @@
 
     <view class="page-block flex-row mb-4">
         <text class="fa fa-user icon icon-account"></text>
-        <text class="font-weight-bold pt-1" style="padding-top:10px; width:40%;">Balance:</text>
+        <text class="font-weight-bold pt-1" style="padding-top:10px; width:40%;">{{resbundle.balance}}</text>
         <view style="padding-top:10px;width:60%">
           <block wx:for="{{balances}}" wx:for-item="balance">
             <view class="d-flex">
@@ -28,10 +28,10 @@
         </view>
     </view>
 
-    <text class="page-block-title">Upcoming Lessons</text>
+    <text class="page-block-title">{{resbundle.upcoming_lesson}}</text>
 
     <view class="page-block mb-4">
-        <text wx:if="{{group_events.length == 0}}">No Upcoming Lessons</text>
+        <text wx:if="{{group_events.length == 0}}">{{resbundle.no_upcoming_lesson}}</text>
 
         <block wx:for="{{group_events}}" wx:key="key" wx:for-item="group">
             <text class="color-gray">{{group.key}}</text>
@@ -50,7 +50,7 @@
 
     </view>
 
-    <text class="page-block-title">Class Recap</text>
+    <text class="page-block-title">{{resbundle.class_recap}}</text>
     <view class="page-block mb-4">
         <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
             <view class="flex-column border-lightgray p-1">
@@ -60,6 +60,6 @@
                 <text>{{recap.feedback}}</text>
             </view>
         </block>
-        <text wx:if="{{recaps.length == 0}}">No Recent Class Recaps</text>
+        <text wx:if="{{recaps.length == 0}}">{{resbundle.no_class_recap}}</text>
     </view>
 </view>

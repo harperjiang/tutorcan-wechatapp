@@ -2,6 +2,7 @@
 
 const webreq = require("../../utils/webreq.js")
 const config = require("../../utils/config.js")
+const i18n = require("../../utils/I18nUtil.js")
 Page({
 
     /**
@@ -18,11 +19,16 @@ Page({
     loadData: function () {
         const self = this
         const app = getApp()
+        const resbundle = i18n.getResBundle("profile")
+        wx.setNavigationBarTitle({
+          title: "TutorCan - " + resbundle.title,
+        })
         webreq.request({
             url: "user/getUser",
             data: {},
             success: res => {
                 if (res.success) {
+                    res.info.resbundle = resbundle
                     self.setData(res.info)
                     app.globalData.loaded['profile'] = true
                 }

@@ -12,13 +12,15 @@ Page({
     data: {},
 
     convertData: lesson => {
+        lesson.resbundle=i18n.getResBundle("lessondetail")
         lesson.items = lesson.items.map(i=> {
           i.time = i18n.formatDate(new Date(i.date)) + ", " + i18n.formatTime(i.from_time)
           return i
         })
-        let status_index = {"VALID":0,"SNAPSHOT":1,"CANCEL":2}
+        let status_index = {"VALID":0,"SUSPEND":1,"SNAPSHOT":2,"CANCEL":3}
         lesson.status_count = [
           {"status":"VALID","count":0},
+          {"status":"SUSPEND","count":0},
           {"status":"SNAPSHOT","count":0},
           {"status":"CANCEL","count":0}
         ]
@@ -35,12 +37,16 @@ Page({
      * Lifecycle function--Called when page load
      */
     loadData: function (lessonid) {
-        const self = this;
+        const self = this
+        
         webreq.request({
             url: "lesson/getLesson",
             data: {"lesson_id": lessonid},
             success: res=> {
                 if(res.success) {
+                    wx.setNavigationBarTitle({
+                      title: "TutorCan - " + res.lesson.title,
+                    })
                     self.setData(self.convertData(res.lesson));
                 }
                 wx.stopPullDownRefresh()
@@ -67,6 +73,11 @@ Page({
 
     onViewCancel: function(event) {
       this.data.view_items = this.data.items.filter(i=>i.status=='CANCEL')
+      this.setData(this.data)
+    },
+
+    onViewSuspend: function(event) {
+      this.data.view_items = this.data.items.filter(i=>i.status=='SUSPEND')
       this.setData(this.data)
     },
 

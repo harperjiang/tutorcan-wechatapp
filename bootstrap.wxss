@@ -267,6 +267,11 @@
   background-color: #6c757d;
 }
 
+.badge-info {
+  color: #fff;
+  background-color: #17a2b8;
+}
+
 .border-lightgray {
   border: 1px solid lightgray;
 }

@@ -6,22 +6,22 @@
     </view>
 
     <view class="profile-field">
-        <text class="label">User Id</text>
+        <text class="label">{{resbundle.user_id}}</text>
         <text class="content">{{username}}</text>
     </view>
     <view class="profile-field">
-        <text class="label">Name</text>
+        <text class="label">{{resbundle.name}}</text>
         <text class="content">{{display_name}}</text>
     </view>
     <view class="profile-field">
-        <text class="label">Email</text>
+        <text class="label">{{resbundle.email}}</text>
         <text class="content">{{email}}</text>
     </view>
     <view class="profile-field">
-        <text class="label">Time Zone</text>
+        <text class="label">{{resbundle.timezone}}</text>
         <text class="content">{{timezone}}</text>
     </view>
     <view class="mt-3">
-        <button type="warn" class="w-100" bindtap="onSignout">Sign Out</button>
+        <button type="warn" class="w-100" bindtap="onSignout">{{resbundle.sign_out}}</button>
     </view>
 </view>

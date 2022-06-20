@@ -39,15 +39,21 @@ Page({
     loadData: function () {
         const self = this
         const app = getApp()
+        wx.setNavigationBarTitle({
+            title: "TutorCan - " + i18n.getResBundle("lesson").title,
+        })
         const daterange = DateUtil.weekrange()
         webreq.request({
             url: "lesson/searchLessons",
             data: {
-                status: "VALID"
+                status: "SUSPEND,VALID"
             },
             success: res => {
                 if (res.success) {
-                    self.setData({"lessons": res.lessons.map(self.convertData)})
+                    self.setData({
+                      "lessons": res.lessons.map(self.convertData),
+                      "resbundle":i18n.getResBundle("lesson")
+                      })
                     app.globalData.loaded['lesson'] = true
                 }
                 wx.stopPullDownRefresh()

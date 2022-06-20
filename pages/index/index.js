@@ -2,8 +2,8 @@
 
 const webreq = require('../../utils/webreq.js')
 const config = require('../../utils/config.js')
+const i18n = require('../../utils/I18nUtil.js')
 Page({
-
     /**
      * Page initial data
      */
@@ -29,6 +29,7 @@ Page({
         wx.setNavigationBarTitle({
             title: "TutorCan - " + config.name(),
         })
+        self.setData({"resbundle":i18n.getResBundle("index")})
         webreq.requestPublic({
             url: "product/searchProducts",
             data: {

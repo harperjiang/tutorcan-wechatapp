@@ -10,7 +10,7 @@
     </swiper>
 </view>
 <view class="page bg-white">
-    <text class="page-block-title">Courses</text>
+    <text class="page-block-title">{{resbundle.course}}</text>
     <view class="mb-4">
         <block wx:for="{{products}}" wx:key="id" wx:for-item="product">
             <view class="flex-row my-3" bindtap="onSelectProduct" data-index="{{index}}">
@@ -22,7 +22,7 @@
             </view>
         </block>
     </view>
-    <text class="page-block-title">Tutors</text>
+    <text class="page-block-title">{{resbundle.tutor}}</text>
 
     <view>
         <block wx:for="{{tutors}}" wx:key="tutorId" wx:for-item="tutor">
@@ -37,6 +37,6 @@
     </view>
     <view style="height:60px"></view>
     <view class="toolbar text-right">
-        <button bindtap="onLogin">Login</button>
+        <button bindtap="onLogin">{{resbundle.login}}</button>
     </view>
 </view>

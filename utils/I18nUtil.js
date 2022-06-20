@@ -1,13 +1,12 @@
 const FormatUtil = require('FormatUtil.js')
-
-const weekday = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const StringUtil = require('StringUtil.js')
 
 const formatWeekday = function (idx) {
     switch (typeof idx) {
         case 'object':
-            return idx.toLocaleString('en-US', { "weekday": "long", "timeZone": "UTC" });
+            return idx.toLocaleString(currentLang(), { "weekday": "long", "timeZone": "UTC" });
         case 'number':
-            return weekday[idx];
+            return resbundle[currentLang()]["common"]["weekday"][idx];
     }
 }
 
@@ -15,7 +14,7 @@ const formatDate = function (date) {
     if (date == undefined) {
         return "";
     }
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(currentLang(), {
         "year": "numeric",
         "month": "short",
         "day": "numeric",
@@ -28,7 +27,7 @@ const formatDatetime = function (date) {
     if (date == undefined) {
         return "";
     }
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(currentLang(), {
         "year": "numeric",
         "month": "short",
         "day": "numeric",
@@ -88,10 +87,118 @@ const formatTimeRange = function (fromTime, toTime) {
     return FormatUtil.format(timestr, timeFrom, timeTo);
 }
 
+const resbundle = {
+  "zh-CN" : {
+    "common": {
+      "weekday": ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+    },
+    "index": {
+      "login":"登录",
+      "course":"课程信息",
+      "tutor":"外教信息"
+    },
+    "dashboard": {
+      "title": "概览",
+      "summary": "概览",
+      "weekly_lesson_progress": "本周课程进度",
+      "balance": "课时费余额",
+      "upcoming_lesson": "即将上课",
+      "no_upcoming_lesson": "您没有将要上课的课程",
+      "class_recap": "课后复习",
+      "no_class_recap": "您没有需要复习的课程"
+    },
+    "lesson": {
+      "title": "课程信息",
+      "enrolled_lesson": "您的课程",
+      "status_done":"已上课",
+      "status_suspend":"已暂停",
+      "status_valid":"待上课",
+      "status_cancel":"已取消",
+      "progress":"课程进度: ",
+      "balance":"课时费余额: "
+    },
+    "lessondetail": {
+      "status_done":"已上课",
+      "status_suspend":"已暂停",
+      "status_valid":"待上课",
+      "status_cancel":"已取消",
+      "progress":"课程进度",
+      "balance":"课时费余额"
+    },
+    "profile": {
+      "title": "用户信息",
+      "user_id": "用户名",
+      "name": "显示姓名",
+      "email": "电子邮件",
+      "timezone": "时区",
+      "sign_out": "退出登录"
+    }
+  },
+  "en-US" : {
+    "common": {
+      "weekday": ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    },
+    "index": {
+      "login":"登录",
+      "course":"课程信息",
+      "tutor":"外教信息"
+    },
+    "dashboard": {
+      "title": "概览",
+      "summary": "概览",
+      "weekly_lesson_progress": "本周课程进度",
+      "balance": "课时费余额",
+      "upcoming_lesson": "即将上课",
+      "no_upcoming_lesson": "您没有将要上课的课程",
+      "class_recap": "课后复习",
+      "no_class_recap": "您没有需要复习的课程"
+    },
+    "lesson": {
+      "title": "课程信息",
+      "enrolled_lesson": "您的课程",
+      "status_done":"已上课",
+      "status_suspend":"已暂停",
+      "status_valid":"待上课",
+      "status_cancel":"已取消",
+      "progress":"课程进度: ",
+      "balance":"课时费余额: "
+    },
+    "lessondetail": {
+      "status_done":"已上课",
+      "status_suspend":"已暂停",
+      "status_valid":"待上课",
+      "status_cancel":"已取消",
+      "progress":"课程进度",
+      "balance":"课时费余额"
+    },
+    "profile": {
+      "title": "用户信息",
+      "user_id": "用户名",
+      "name": "显示姓名",
+      "email": "电子邮件",
+      "timezone": "时区",
+      "sign_out": "退出登录"
+    }
+  }
+}
+
+const currentLang = function() {
+    let lang = wx.getStorageSync('lang')
+    if(StringUtil.isEmpty(lang)) {
+      lang = 'zh-CN'
+    }
+    return lang
+}
+
+const getResBundle = function(page) {
+    return resbundle[currentLang()][page]
+}
+
 module.exports = {
     formatDate,
     formatDatetime,
     formatTime,
     formatTimeRange,
-    formatWeekday
+    formatWeekday,
+    getResBundle
 }

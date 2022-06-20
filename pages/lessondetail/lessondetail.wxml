@@ -2,26 +2,28 @@
   <view class='page-block-title mb-4'>{{title}}</view>
   <view class="my-2">{{description}}</view>
   <view class="my-2">
-    <text class="font-weight-bold col-sm-3">Progress</text> {{item_count - remain_count}}/{{item_count}}</view>
+    <text class="font-weight-bold col-sm-3">{{resbundle.progress}}</text> {{item_count - remain_count}}/{{item_count}}</view>
   <view class="my-2">
-    <text class="font-weight-bold col-sm-3">Balance</text> {{student.remain}}/{{student.rate}} {{student.currency}}</view>
+    <text class="font-weight-bold col-sm-3">{{resbundle.balance}}</text> {{student.remain}}/{{student.rate}} {{student.currency}}</view>
   <block wx:for="{{status_count}}" wx:key="status">
-    <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary mr-2" bindtap="onViewValid">In Progress</text>
-    <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success mr-2" bindtap="onViewSnapshot">Success</text>
-    <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary mr-2" bindtap="onViewCancel">Cancelled</text>
+    <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary mr-2" bindtap="onViewValid">{{resbundle.status_valid}}</text>
+    <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success mr-2" bindtap="onViewSnapshot">{{resbundle.status_done}}</text>
+    <text wx:if="{{item.status == 'SUSPEND'}}" class="badge badge-info mr-2" bindtap="onViewSuspend">{{resbundle.status_suspend}}</text>
+    <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary mr-2" bindtap="onViewCancel">{{resbundle.status_cancel}}</text>
     <text class="mr-2">{{item.count}}</text>
   </block>
   <block wx:for="{{view_items}}" wx:key="id">
     <view class="page-block">
       <view>
-        <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary">In Progress</text>
-        <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success">Success</text>
-        <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary">Cancelled</text>
+        <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary">{{resbundle.status_valid}}</text>
+        <text wx:if="{{item.status == 'SUSPEND'}}" class="badge badge-info">{{resbundle.status_suspend}}</text>
+        <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success">{{resbundle.status_done}}</text>
+        <text wx:if="{{item.status == 'CANCEL'}}" class="badge badge-secondary">{{resbundle.status_cancel}}</text>
       </view>
-      <view class="list-aux">
+      <view class="color-highlight list-aux mt-1">
           {{item.tutor_name}}
       </view>
-      <view class="list-aux">
+      <view class="list-aux mt-1">
         {{item.time}}
       </view>
     </view>
