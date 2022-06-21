@@ -16,7 +16,7 @@
     </view>
 
     <view class="page-block flex-row mb-4">
-        <text class="fa fa-user icon icon-account"></text>
+        <text class="fa fa-user icon icon-account" style="width:55px"></text>
         <text class="font-weight-bold pt-1" style="padding-top:10px; width:40%;">{{resbundle.balance}}</text>
         <view style="padding-top:10px;width:60%">
           <block wx:for="{{balances}}" wx:key="currency" wx:for-item="balance">
