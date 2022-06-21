@@ -19,7 +19,7 @@
         <text class="fa fa-user icon icon-account"></text>
         <text class="font-weight-bold pt-1" style="padding-top:10px; width:40%;">{{resbundle.balance}}</text>
         <view style="padding-top:10px;width:60%">
-          <block wx:for="{{balances}}" wx:for-item="balance">
+          <block wx:for="{{balances}}" wx:key="currency" wx:for-item="balance">
             <view class="d-flex">
               <text class="flex-e-0" style="font-size:80%;margin-top:5px;margin-right:5px;">{{balance.currency}}</text>
               <text class="flex-e-1 font-weight-bold" style="font-size:120%;">{{balance.amount}}</text>
@@ -52,7 +52,7 @@
 
     <text class="page-block-title">{{resbundle.class_recap}}</text>
     <view class="page-block mb-4">
-        <block wx:for="{{recaps}}" wx:key="itemId" wx:item="recap">
+        <block wx:for="{{recaps}}" wx:key="item_id" wx:item="recap">
             <view class="flex-column border-lightgray p-1">
                 <text class="list-title">{{recap.title}}</text>
                 <text class="list-aux">{{recap.tutor_name}}, {{recap.date}}</text>

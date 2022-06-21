@@ -54,7 +54,6 @@ Page({
                       "lessons": res.lessons.map(self.convertData),
                       "resbundle":i18n.getResBundle("lesson")
                       })
-                    app.globalData.loaded['lesson'] = true
                 }
                 wx.stopPullDownRefresh()
             }
@@ -71,7 +70,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+      this.loadData()
     },
 
     /**
@@ -85,9 +84,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (getApp().globalData.loaded['lesson'] != true) {
-            this.loadData()
-        }
+        
     },
 
     /**

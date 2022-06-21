@@ -39,7 +39,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+      this.loadData()
     },
 
     onSignout: function (e) {
@@ -91,9 +91,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (getApp().globalData.loaded['profile'] != true) {
-            this.loadData();
-        }
+        
     },
 
     /**

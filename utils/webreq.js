@@ -1,4 +1,5 @@
 const config = require('config.js');
+const log = require('log.js');
 
 function endpoint() {
     const base = config.webserver()
@@ -45,7 +46,17 @@ const request = req => {
             var tobj = token()
             tobj.token = data.token
             setToken(tobj)
+        } else {
+          if(data.error_code == 202) { // not logged in
+            wx.redirectTo({
+              url: '/pages/login/login',
+            })
+            return
+          } else {
+            log.error(`Request to ${req.url} returns ${data.error_code}`)
+          }
         }
+        
         oldsuccess(data)
     }
     wx.request(req)

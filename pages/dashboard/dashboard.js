@@ -67,7 +67,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-
+      this.loadData()
     },
 
     /**
@@ -81,9 +81,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        if (getApp().globalData.loaded['dashboard'] != true) {
-            this.loadData();
-        }
+        
     },
 
     /**
