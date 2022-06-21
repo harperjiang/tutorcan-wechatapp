@@ -45,6 +45,12 @@ const request = req => {
             var tobj = token()
             tobj.token = data.token
             setToken(tobj)
+        } else {
+          wx.showToast({
+            title: 'Error '+ data.error_code,
+            icon: 'error',
+            duration: 2000
+          })
         }
         oldsuccess(data)
     }
