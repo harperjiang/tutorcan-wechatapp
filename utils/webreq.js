@@ -83,6 +83,7 @@ const requestPublic = req => {
 }
 
 const request = req => {
+<<<<<<< HEAD
   req.url = endpoint() + req.url
   req.method = 'post'
   if (req.header === undefined) {
@@ -119,6 +120,31 @@ const request = req => {
           } else {
             oldsuccess(data)
           }
+=======
+    req.url = endpoint() + req.url
+    req.method = 'post'
+    if (req.header === undefined) {
+        req.header = {}
+    }
+    req.header['content-type'] = 'application/json'
+    const tobj = token()
+    req.data.current_user = tobj.current_user
+    req.data.token = tobj.token
+    const oldsuccess = req.success
+    req.success = res => {
+        const data = res.data
+        if (data.success) {
+            // Update token
+            var tobj = token()
+            tobj.token = data.token
+            setToken(tobj)
+        } else {
+          wx.showToast({
+            title: 'Error '+ data.error_code,
+            icon: 'error',
+            duration: 2000
+          })
+>>>>>>> b430cd45a1a33307a8c0f7b31bdde76e2758064a
         }
       })
     }
