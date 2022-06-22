@@ -58,7 +58,7 @@ Page({
                             app.globalData.loaded = {}
                             wx.hideLoading({
                                 success: (_nth) => {
-                                    config.setSystem(undefined)
+                                    // config.setSystem(undefined)
                                     wx.navigateTo({
                                         url: '/pages/index/index'
                                     })

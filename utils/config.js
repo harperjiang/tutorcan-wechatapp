@@ -1,10 +1,10 @@
 const StringUtil = require("StringUtil.js")
 
 const serverDefault = {
-    name: "TutorCan",
-    webserver: "https://apitutorcan.kooreader.net/",
-    webroot: "https://www.tutorcan.com/",
-    logo: "/resources/logo/tutorcan.png"
+    name: "Aiminuo",
+    webserver: "https://school.kooreader.net/",
+    webroot: "https://school.kooreader.net/",
+    logo:"/resources/logo/aiminuo.png"
 };
 const serverConfig = {
     "aiminuo": {

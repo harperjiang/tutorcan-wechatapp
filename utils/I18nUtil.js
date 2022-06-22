@@ -132,6 +132,12 @@ const resbundle = {
       "email": "电子邮件",
       "timezone": "时区",
       "sign_out": "退出登录"
+    },
+    "login": {
+      "title": "登录系统",
+      "prompt": "登录以查看和管理您的课程",
+      "username": "用户名",
+      "password": "密码"
     }
   },
   "en-US" : {
@@ -178,6 +184,12 @@ const resbundle = {
       "email": "电子邮件",
       "timezone": "时区",
       "sign_out": "退出登录"
+    },
+    "login": {
+      "title": "登录系统",
+      "prompt": "登录以查看和管理您的课程",
+      "username": "用户名",
+      "password": "密码"
     }
   }
 }
