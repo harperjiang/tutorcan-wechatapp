@@ -110,6 +110,7 @@ const resbundle = {
     "lesson": {
       "title": "课程信息",
       "enrolled_lesson": "您的课程",
+      "no_enrolled_lesson": "您现在没有进行中的课程",
       "status_done":"已上课",
       "status_suspend":"已暂停",
       "status_valid":"待上课",
@@ -162,6 +163,7 @@ const resbundle = {
     "lesson": {
       "title": "课程信息",
       "enrolled_lesson": "您的课程",
+      "no_enrolled_lesson": "您现在没有进行中的课程",
       "status_done":"已上课",
       "status_suspend":"已暂停",
       "status_valid":"待上课",

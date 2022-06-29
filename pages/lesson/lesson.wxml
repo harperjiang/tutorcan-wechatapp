@@ -2,6 +2,7 @@
 
 <view class="page">
 <text class='page-block-title'>{{resbundle.enrolled_lesson}}</text>
+<view class="mt-4" wx:if="{{lessons.length == 0}}">{{resbundle.no_enrolled_lesson}}</view>
 <block wx:for="{{lessons}}" wx:key="id" wx:for-item="lesson">
     <view class="page-block" data-lessonid="{{lesson.id}}" bindtap="onLessonClick">
         <view class="mb-2">
