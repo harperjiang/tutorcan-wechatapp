@@ -85,18 +85,18 @@ Page({
   onSelectProduct: function (e) {
     const index = e.currentTarget.dataset.index
     const product = this.data.products[index]
-    const content = encodeURIComponent(JSON.stringify(product))
     wx.navigateTo({
-      url: '/pages/product/product?content=' + content
+      url: '/pages/product/product?id='+product.id
     })
   },
 
   onSelectTutor: function (e) {
     const index = e.currentTarget.dataset.index
     const tutor = this.data.tutors[index]
-    const content = encodeURIComponent(JSON.stringify(tutor))
+    const content = JSON.stringify(tutor)
+    wx.setStorageSync('tutorContent', content)
     wx.navigateTo({
-      url: '/pages/tutor/tutor?content=' + content
+      url: '/pages/tutor/tutor'
     })
   },
 
@@ -105,7 +105,7 @@ Page({
       wx.switchTab({
         url: '/pages/dashboard/dashboard'
       })
-    })
+    }, {})
   },
   /**
    * Lifecycle function--Called when page is initially rendered

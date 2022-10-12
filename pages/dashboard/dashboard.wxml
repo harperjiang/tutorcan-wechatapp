@@ -1,6 +1,6 @@
 <!--pages/dashboard/dashboard.wxml-->
 <view class="page flex-column">
-    <text class="page-block-title">{{resbundle.summary}}</text>
+    <text class="page-block-title">{{resbundle.welcome}} {{display_name}}</text>
 
     <view class="page-block flex-row">
         <text class="fa fa-thumbs-up icon icon-progress"></text>

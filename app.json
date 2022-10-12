@@ -1,52 +1,53 @@
 {
-    "pages": [
-        "pages/index/index",
-        "pages/index2/index2",
-        "pages/login/login",
-        "pages/dashboard/dashboard",
-        "pages/lesson/lesson",
-        "pages/lessondetail/lessondetail",
-        "pages/profile/profile",
-        "pages/product/product",
-        "pages/tutor/tutor"
+  "pages": [
+    "pages/index/index",
+    "pages/index2/index2",
+    "pages/login/login",
+    "pages/dashboard/dashboard",
+    "pages/lesson/lesson",
+    "pages/lessondetail/lessondetail",
+    "pages/profile/profile",
+    "pages/product/product",
+    "pages/tutor/tutor",
+    "pages/loginswitch/loginswitch"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "useExtendedLib": {
+    "weui": true
+  },
+  "tabBar": {
+    "color": "black",
+    "selectedColor": "#59ABE3",
+    "backgroundColor": "white",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "概览",
+        "iconPath": "resources/icons/dashboard.jpg",
+        "selectedIconPath": "resources/icons/dashboard_hl.jpg"
+      },
+      {
+        "pagePath": "pages/lesson/lesson",
+        "text": "课程信息",
+        "iconPath": "resources/icons/lessons.jpg",
+        "selectedIconPath": "resources/icons/lessons_hl.jpg"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "用户信息",
+        "iconPath": "resources/icons/profile.jpg",
+        "selectedIconPath": "resources/icons/profile_hl.jpg"
+      }
     ],
-    "window": {
-        "backgroundTextStyle": "light",
-        "navigationBarBackgroundColor": "#fff",
-        "navigationBarTitleText": "Weixin",
-        "navigationBarTextStyle": "black"
-    },
-    "style": "v2",
-    "sitemapLocation": "sitemap.json",
-    "useExtendedLib": {
-        "weui": true
-    },
-    "tabBar": {
-        "color": "black",
-        "selectedColor": "#59ABE3",
-        "backgroundColor": "white",
-        "borderStyle": "white",
-        "list": [
-            {
-                "pagePath": "pages/dashboard/dashboard",
-                "text": "概览",
-                "iconPath": "resources/icons/dashboard.jpg",
-                "selectedIconPath": "resources/icons/dashboard_hl.jpg"
-            },
-            {
-                "pagePath": "pages/lesson/lesson",
-                "text": "课程信息",
-                "iconPath": "resources/icons/lessons.jpg",
-                "selectedIconPath": "resources/icons/lessons_hl.jpg"
-            },
-            {
-                "pagePath": "pages/profile/profile",
-                "text": "用户信息",
-                "iconPath": "resources/icons/profile.jpg",
-                "selectedIconPath": "resources/icons/profile_hl.jpg"
-            }
-        ],
-        "position": "bottom",
-        "custom": false
-    }
+    "position": "bottom",
+    "custom": false
+  }
 }

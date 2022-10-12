@@ -100,6 +100,7 @@ const resbundle = {
     "dashboard": {
       "title": "概览",
       "summary": "概览",
+      "welcome": "欢迎,",
       "weekly_lesson_progress": "本周课程进度",
       "balance": "课时费余额",
       "upcoming_lesson": "即将上课",
@@ -139,6 +140,9 @@ const resbundle = {
       "prompt": "登录以查看和管理您的课程",
       "username": "用户名",
       "password": "密码"
+    },
+    "loginswitch": {
+      "title": "选择用户登录",
     }
   },
   "en-US" : {
@@ -153,6 +157,7 @@ const resbundle = {
     "dashboard": {
       "title": "概览",
       "summary": "概览",
+      "welcome": "欢迎,",
       "weekly_lesson_progress": "本周课程进度",
       "balance": "课时费余额",
       "upcoming_lesson": "即将上课",
@@ -192,6 +197,9 @@ const resbundle = {
       "prompt": "登录以查看和管理您的课程",
       "username": "用户名",
       "password": "密码"
+    },
+    "loginswitch": {
+      "title":"选择用户登录"
     }
   }
 }

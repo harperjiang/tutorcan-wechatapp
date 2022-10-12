@@ -1,0 +1,8 @@
+<!--pages/loginswitch/loginswitch.wxml-->
+<view class="page">
+<text class='page-block-title'>{{resbundle.title}}</text>
+<block wx:for="{{loginChoices}}" wx:key="userId" wx:for-item="loginChoice">
+  <view class="page-block" data-userid="{{loginChoice.user_id}}" bindtap="onUserClick">{{loginChoice.display_name}}
+  </view>
+</block>
+</view>

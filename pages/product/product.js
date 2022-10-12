@@ -1,4 +1,6 @@
 // pages/product/product.js
+const webreq = require('../../utils/webreq.js')
+
 Page({
 
     /**
@@ -12,7 +14,20 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        this.setData(JSON.parse(decodeURIComponent(options.content)))
+      var productId = options.id
+      var self = this
+      webreq.request({
+        url: "product/getProduct",
+        data: {
+            id: productId
+        },
+        success: res => {
+            if (res.success) {
+                self.setData(res.product)
+            }
+            wx.stopPullDownRefresh()
+        }
+    })
     },
 
     /**

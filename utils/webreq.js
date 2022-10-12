@@ -1,7 +1,7 @@
 const config = require('config.js');
 const log = require('log.js');
 
-const login = function (success) {
+const login = function (success, context) {
   wx.showLoading({
     title: '正在登录',
   })
@@ -11,7 +11,10 @@ const login = function (success) {
       requestPublic({
         url: 'wechatminipauth/login',
         data: {
-          code: res.code
+          code: res.code,
+          username: context.username,
+          password: context.password,
+          userid:context.userid
         },
         success: res2 => {
           if (res2.success) {
@@ -34,6 +37,16 @@ const login = function (success) {
               success: (_nth) => {
                 wx.navigateTo({
                   url: '/pages/login/login'
+                })
+              },
+            })
+          } else if(res2.error_code === 2303) { // Multiple user
+            var loginChoices = res2.login_choices
+            wx.setStorageSync('loginChoices', JSON.stringify(loginChoices))
+            wx.hideLoading({
+              success: (_nth) => {
+                wx.navigateTo({
+                  url: '/pages/loginswitch/loginswitch'
                 })
               },
             })

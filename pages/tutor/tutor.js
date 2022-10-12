@@ -12,7 +12,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        this.setData(JSON.parse(decodeURIComponent(options.content)))
+        this.setData(JSON.parse(wx.getStorageSync('tutorContent')))
     },
 
     /**

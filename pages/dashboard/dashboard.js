@@ -37,7 +37,7 @@ Page({
         data.recaps = data.recaps.map(function (r) {
             r.date = i18nutil.formatDatetime(new Date(parseInt(r.date)))
         })
-
+        data.display_name = webreq.token().display_name
         return data;
     },
 

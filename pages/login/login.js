@@ -54,50 +54,13 @@ Page({
   },
 
   login: function (e) {
-    const self = this;
-    wx.showLoading({
-      title: '正在登录',
-    })
-    wx.login({
-      success: res => {
-        webreq.requestPublic({
-          url: 'wechatminipauth/login',
-          data: {
-            code: res.code,
-            username: self.data.username,
-            password: self.data.password
-          },
-          success: res2 => {
-            if (res2.success) {
-              // Save user information locally
-              webreq.setToken({
-                "current_user": res2.user_id,
-                "username": res2.username,
-                "display_name": res2.display_name,
-                "timezone": res2.time_zone,
-                "token": res2.token
-              })
-              wx.hideLoading({
-                success: (_nth) => {
-                  wx.switchTab({
-                    url: '/pages/dashboard/dashboard'
-                  })
-                }
-              })
-            } else {
-              wx.hideLoading({
-                success: (_nth) => {
-                  wx.showToast({
-                    title: '登录失败:'+res2.error_code,
-                    icon: 'error',
-                    duration: 2000
-                  })
-                }
-              })
-            }
-          }
-        })
-      }
+    webreq.login((_nth) => {
+      wx.switchTab({
+        url: '/pages/dashboard/dashboard'
+      })
+    }, {
+      username: this.data.username,
+      password: this.data.password
     })
   },
   /**
