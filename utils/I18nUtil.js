@@ -126,6 +126,7 @@ const resbundle = {
       "balance":"课时费余额: "
     },
     "lessondetail": {
+      "title":"课节列表",
       "status_done":"已上课",
       "status_suspend":"已暂停",
       "status_valid":"待上课",
@@ -192,6 +193,7 @@ const resbundle = {
       "balance":"课时费余额: "
     },
     "lessondetail": {
+      "title":"课节列表",
       "status_done":"已上课",
       "status_suspend":"已暂停",
       "status_valid":"待上课",

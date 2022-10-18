@@ -18,11 +18,14 @@ Page({
    * Lifecycle function--Called when page load
    */
   onLoad(options) {
-    const self = this
-    const app = getApp()
     wx.setNavigationBarTitle({
       title: "TutorCan - " + i18n.getResBundle("order").title,
     })
+    this.loadData()
+  },
+
+  loadData() {
+    let self = this;
     const daterange = DateUtil.threemonthrange()
     webreq.request({
       url: "order/searchOrders",
@@ -80,7 +83,7 @@ Page({
    * Page event handler function--Called when user drop down
    */
   onPullDownRefresh() {
-
+    this.loadData()
   },
 
   /**

@@ -1,10 +1,10 @@
 <view class="page">
   <view class='page-block-title mb-4'>{{title}}</view>
-  <view class="my-2">{{description}}</view>
   <view class="my-2">
     <text class="font-weight-bold col-sm-3">{{resbundle.progress}}</text> {{item_count - remain_count}}/{{item_count}}</view>
   <view class="my-2">
     <text class="font-weight-bold col-sm-3">{{resbundle.balance}}</text> {{student.remain}}/{{student.rate}} {{student.currency}}</view>
+    <view class="my-2">{{description}}</view>
   <block wx:for="{{status_count}}" wx:key="status">
     <text wx:if="{{item.status == 'VALID'}}" class="badge badge-primary mr-2" bindtap="onViewValid">{{resbundle.status_valid}}</text>
     <text wx:if="{{item.status == 'SNAPSHOT'}}" class="badge badge-success mr-2" bindtap="onViewSnapshot">{{resbundle.status_done}}</text>

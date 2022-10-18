@@ -44,9 +44,9 @@ Page({
             data: {"lesson_id": lessonid},
             success: res=> {
                 if(res.success) {
-                    wx.setNavigationBarTitle({
-                      title: "TutorCan - " + res.lesson.title,
-                    })
+                    // wx.setNavigationBarTitle({
+                    //   title: "TutorCan - " + res.lesson.title,
+                    // })
                     self.setData(self.convertData(res.lesson));
                 }
                 wx.stopPullDownRefresh()
