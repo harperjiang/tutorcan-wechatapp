@@ -17,6 +17,6 @@
     <input password="true" id="password" bindinput="updatePassword" bindfocus="inputFocus" bindblur="inputBlur" />
   </view>
   <view class="mt-3">
-    <button type="primary" class="w-100 bgcolor" bindtap="login">Sign in</button>
+    <button type="primary" class="w-100 bgcolor" bindtap="login">{{resbundle.login}}</button>
   </view>
 </view>

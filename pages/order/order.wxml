@@ -1,0 +1,24 @@
+<!--pages/order/order.wxml-->
+<view class="page">
+  <text class='page-block-title'>{{resbundle.paid_orders}}</text>
+<view class="mt-4" wx:if="{{orders.length == 0}}">{{resbundle.no_paid_orders}}</view>
+    <block wx:for="{{orders}}" wx:key="id" wx:for-item="order">
+      <view class="page-block" data-orderid="{{order.id}}">
+        <view>
+        <text class="list-main">{{order.number}}</text>
+      </view>
+        
+        <view>
+            <text class="list-aux">{{order.order_date}}, </text>
+            <text class="list-aux">{{order.payment_method}} {{order.payment_number}}</text>
+        </view>
+        <view>
+            <text class="list-aux">{{resbundle.total}} {{order.local_currency}} {{order.local_total}}, {{resbundle.remain}} {{order.remain}}</text>
+        </view>
+    </view>
+    </block>
+
+  <!-- <input type="number"></input>
+    <button type="primary" class="w-100 bgcolor" bindtap="pay">{{resbundle.pay}}</button>
+  </view> -->
+</view>

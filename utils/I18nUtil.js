@@ -14,6 +14,9 @@ const formatDate = function (date) {
     if (date == undefined) {
         return "";
     }
+    if (typeof date == 'number') {
+      date = new Date(date)
+    }
     return date.toLocaleDateString(currentLang(), {
         "year": "numeric",
         "month": "short",
@@ -26,6 +29,9 @@ const formatDate = function (date) {
 const formatDatetime = function (date) {
     if (date == undefined) {
         return "";
+    }    
+    if (typeof date == 'number') {
+      date = new Date(date)
     }
     return date.toLocaleDateString(currentLang(), {
         "year": "numeric",
@@ -139,10 +145,19 @@ const resbundle = {
       "title": "登录系统",
       "prompt": "登录以查看和管理您的课程",
       "username": "用户名",
-      "password": "密码"
+      "password": "密码",
+      "login":"登录"
     },
     "loginswitch": {
       "title": "选择用户登录",
+    },
+    "order": {
+      "title": "付款订单",
+      "pay":"支付",
+      "paid_orders": "您的订单",
+      "no_paid_orders": "您没有三个月内已付款的订单",
+      "total": "付款金额",
+      "remain":"未排课金额"
     }
   },
   "en-US" : {
@@ -196,10 +211,17 @@ const resbundle = {
       "title": "登录系统",
       "prompt": "登录以查看和管理您的课程",
       "username": "用户名",
-      "password": "密码"
+      "password": "密码",
+      "login":"登录"
     },
     "loginswitch": {
       "title":"选择用户登录"
+    },
+    "order": {
+      "title": "付款订单",
+      "pay":"支付",
+      "paid_orders": "您的订单",
+      "no_paid_orders": "您没有三个月内已付款的订单"
     }
   }
 }

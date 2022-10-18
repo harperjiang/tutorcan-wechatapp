@@ -9,7 +9,8 @@
     "pages/profile/profile",
     "pages/product/product",
     "pages/tutor/tutor",
-    "pages/loginswitch/loginswitch"
+    "pages/loginswitch/loginswitch",
+    "pages/order/order"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -39,6 +40,12 @@
         "text": "课程信息",
         "iconPath": "resources/icons/lessons.jpg",
         "selectedIconPath": "resources/icons/lessons_hl.jpg"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "付款记录",
+        "iconPath": "resources/icons/order.jpg",
+        "selectedIconPath": "resources/icons/order_hl.jpg"
       },
       {
         "pagePath": "pages/profile/profile",

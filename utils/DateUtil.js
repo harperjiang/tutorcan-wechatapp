@@ -29,6 +29,15 @@ const weekrange = () => {
     return { "fromDate": isodate(date), "toDate": isodate(weeknext) }
 }
 
+const threemonthrange = () => {
+  var date = new Date()
+  var threemonthago = new Date(date)
+  threemonthago.setMonth(date.getMonth()-3)
+  dayend(date)
+  return { "fromDate": isodate(threemonthago), "toDate": isodate(date) }
+}
+
 module.exports = {
-    weekrange
+    weekrange,
+    threemonthrange
 }
