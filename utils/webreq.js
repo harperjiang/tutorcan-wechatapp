@@ -128,7 +128,7 @@ const request = req => {
               req.data.current_user = tobj.current_user
               req.data.token = tobj.token
               wx.request(req)
-            })
+            }, {})
           } else {
             oldsuccess(data)
           }
