@@ -132,7 +132,10 @@ const resbundle = {
       "status_valid":"待上课",
       "status_cancel":"已取消",
       "progress":"课程进度",
-      "balance":"课时费余额"
+      "balance":"课时费余额",
+      "view_detail":"查看详情",
+      "recap":"课程总结",
+      "feedback":"老师评价"
     },
     "profile": {
       "title": "用户信息",
@@ -199,7 +202,10 @@ const resbundle = {
       "status_valid":"待上课",
       "status_cancel":"已取消",
       "progress":"课程进度",
-      "balance":"课时费余额"
+      "balance":"课时费余额",
+      "view_detail":"查看详情",
+      "recap":"课程总结",
+      "feedback":"老师评价"
     },
     "profile": {
       "title": "用户信息",

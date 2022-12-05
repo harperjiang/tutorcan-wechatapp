@@ -30,7 +30,16 @@ Page({
         }
         lesson.view_items = lesson.items.filter(i=>i.status=='VALID')
         lesson.student = lesson.students.find(s=> s.id == webreq.token().current_user)
+        lesson.loaded = true
         return lesson
+    },
+
+    mergeItemInfo: function(item) {
+      var exist = this.data.items.find(i=> i.id == item.item_id);
+      exist.recap = item.recap;
+      exist.feedback = item.students[0].feedback;
+      exist.hasdetail = true;
+      return this.data;
     },
 
     /**
@@ -79,6 +88,21 @@ Page({
     onViewSuspend: function(event) {
       this.data.view_items = this.data.items.filter(i=>i.status=='SUSPEND')
       this.setData(this.data)
+    },
+
+    onViewDetail: function(event) {
+      var itemId = event.currentTarget.dataset.itemid;
+      var self = this;
+      webreq.request({
+        url: "lesson/getLessonItem",
+        data: {"lesson_item_id": itemId},
+        success: res=> {
+            if(res.success) {
+                self.setData(self.mergeItemInfo(res.lesson_item));
+            }
+            wx.stopPullDownRefresh()
+        }
+    })
     },
 
     /**
