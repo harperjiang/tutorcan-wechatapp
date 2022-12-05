@@ -26,6 +26,19 @@
       <view class="list-aux mt-1">
         {{item.time}}
       </view>
+      <view wx:if="{{item.status=='SNAPSHOT'}}" class="btn btn-link" bindtap="onViewDetail" data-itemid="{{item.id}}">
+          {{resbundle.view_detail}}
+        </view>
+      <view wx:if="{{item.hasdetail ==true}}" class="mt-2 p-2 border block">
+        <view class="mb-2" wx:if="{{item.recap != undefined}}">
+          <view class="font-weight-bold color-label">{{resbundle.recap}}</view>
+          <view>{{item.recap}}</view>
+        </view>
+        <view wx:if="{{item.feedback != undefined}}">
+          <view class="font-weight-bold color-label">{{resbundle.feedback}}</view>
+          <view>{{item.feedback}}</view>
+        </view>
+      </view>
     </view>
   </block>
 </view>
