@@ -4,7 +4,7 @@ const webreq = require('../../utils/webreq.js')
 const DateUtil = require('../../utils/DateUtil.js')
 const FormatUtil = require('../../utils/FormatUtil.js')
 const i18n = require('../../utils/I18nUtil.js')
-
+const tokenutil = require('../../utils/TokenUtils.js')
 Page({
     /**
      * Page initial data
@@ -70,7 +70,6 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-      this.loadData()
     },
 
     /**
@@ -84,7 +83,9 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        
+      if(!tokenutil.sameUser(webreq.token().token, this.data.token)) {
+        this.loadData()
+      }
     },
 
     /**

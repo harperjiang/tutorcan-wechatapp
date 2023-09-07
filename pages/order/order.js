@@ -4,6 +4,7 @@ const webreq = require('../../utils/webreq.js')
 const config = require('../../utils/config.js')
 const DateUtil = require('../../utils/DateUtil.js')
 const i18n = require('../../utils/I18nUtil.js')
+const tokenutil = require('../../utils/TokenUtils.js')
 
 Page({
 
@@ -21,7 +22,6 @@ Page({
     wx.setNavigationBarTitle({
       title: "TutorCan - " + i18n.getResBundle("order").title,
     })
-    this.loadData()
   },
 
   loadData() {
@@ -62,7 +62,9 @@ Page({
    * Lifecycle function--Called when page show
    */
   onShow() {
-
+    if(!tokenutil.sameUser(webreq.token().token, this.data.token)) {
+      this.loadData()
+    }
   },
 
   /**

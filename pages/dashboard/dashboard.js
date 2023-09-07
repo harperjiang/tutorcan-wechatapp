@@ -2,6 +2,7 @@
 
 const webreq = require('../../utils/webreq.js')
 const i18nutil = require('../../utils/I18nUtil.js')
+const tokenutil = require('../../utils/TokenUtils.js')
 Page({
 
     /**
@@ -67,7 +68,6 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-      this.loadData()
     },
 
     /**
@@ -81,7 +81,9 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-        
+      if(!tokenutil.sameUser(webreq.token().token, this.data.token)) {
+        this.loadData()
+      }
     },
 
     /**
@@ -102,7 +104,7 @@ Page({
      * Page event handler function--Called when user drop down
      */
     onPullDownRefresh: function () {
-
+      this.loadData()
     },
 
     /**
