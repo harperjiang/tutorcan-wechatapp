@@ -14,7 +14,7 @@ const login = function (success, context) {
           code: res.code,
           username: context.username,
           password: context.password,
-          userid:context.userid
+          userid: context.userid
         },
         success: res2 => {
           if (res2.success) {

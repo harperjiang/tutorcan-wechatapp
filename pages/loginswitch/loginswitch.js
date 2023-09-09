@@ -25,10 +25,7 @@ Page({
     // Use the chosen user to login
     var userId = event.currentTarget.dataset.userid;
     webreq.login((_nth) => {
-      
-      wx.switchTab({
-        url: '/pages/dashboard/dashboard'
-      })
+      wx.navigateBack()
     }, {
       userid: userId
     })
