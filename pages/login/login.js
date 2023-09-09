@@ -55,9 +55,7 @@ Page({
 
   login: function (e) {
     webreq.login((_nth) => {
-      wx.switchTab({
-        url: '/pages/dashboard/dashboard'
-      })
+      wx.navigateBack()
     }, {
       username: this.data.username,
       password: this.data.password

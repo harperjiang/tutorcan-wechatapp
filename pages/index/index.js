@@ -101,11 +101,9 @@ Page({
   },
 
   onLogin: function (_e) {
-    webreq.login((tobj) => {
-      wx.switchTab({
-        url: '/pages/dashboard/dashboard'
-      })
-    }, {})
+    wx.switchTab({
+      url: '/pages/dashboard/dashboard'
+    })
   },
   /**
    * Lifecycle function--Called when page is initially rendered
